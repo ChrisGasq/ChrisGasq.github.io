@@ -108,7 +108,6 @@
     heroStarted = true;
     $$('[data-split]', $('#hero')).forEach(el => el.classList.add('split-in'));
     setTimeout(armJelly, 1700);
-    setTimeout(typeTerminal, 500);
     L.stir(1.5);
   }
 
@@ -164,42 +163,6 @@
     })(t0);
   }
   if (outlineWord) outlineWord.addEventListener('pointerenter', () => liquifyBurst(outlineWord, disp, 38, 1100));
-
-  /* ------------------------------------------------------------------
-     Terminal tapé
-     ------------------------------------------------------------------ */
-  const CODE = [
-    [['// profil.ts', 'c']],
-    [['export const ', 'k'], ['christopher', 'n'], [' = {', 'p']],
-    [['  role: ', 'p'], ['"Dev full stack · alternance"', 's'], [',', 'p']],
-    [['  studio: ', 'p'], ['"Stellarr studio"', 's'], [',', 'p']],
-    [['  ecole: ', 'p'], ['"BTS SIO — My-Digital-School"', 's'], [',', 'p']],
-    [['  stack: ', 'p'], ['["TypeScript", "Next.js", "Tailwind"]', 's'], [',', 'p']],
-    [['  atelier: ', 'p'], ['["Illustrator", "Photoshop", "Procreate"]', 's'], [',', 'p']],
-    [['  base: ', 'p'], ['"Angers"', 's'], [',', 'p']],
-    [['};', 'p']]
-  ];
-  function typeTerminal() {
-    const out = $('#typed');
-    if (!out) return;
-    const tokens = [];
-    CODE.forEach((line, li) => { line.forEach(t => tokens.push(t)); if (li < CODE.length - 1) tokens.push(['\n', 'p']); });
-    if (reduceMotion) {
-      tokens.forEach(([t, c]) => { const s = document.createElement('span'); s.className = c; s.textContent = t; out.appendChild(s); });
-      return;
-    }
-    let ti = 0, ci = 0, span = null;
-    (function step() {
-      if (ti >= tokens.length) return;
-      const [text, cls] = tokens[ti];
-      if (!span) { span = document.createElement('span'); span.className = cls; out.appendChild(span); }
-      const n = text === '\n' ? 1 : 2;
-      span.textContent += text.slice(ci, ci + n);
-      ci += n;
-      if (ci >= text.length) { ti++; ci = 0; span = null; }
-      setTimeout(step, text === '\n' ? 70 : 14 + Math.random() * 18);
-    })();
-  }
 
   /* ------------------------------------------------------------------
      Curseur

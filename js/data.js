@@ -52,13 +52,13 @@ window.PORTFOLIO = {
        jeu puis vérifiés phrase par phrase. */
     copy: {
       pitch: 'Né d’une nuit blanche en juin 2020 : un jeu de plateau où des héros s’unissent contre Ulgor, le Maître Corrompu',
-      univers: 'Sur Terre, Ulgor, demi-frère de Lucifer, a sombré dans la folie et veut « supprimer toute vie sur Terre ». Face à lui : un guerrier élu « HEROS » de son royaume, un forgeron dont il a tué le père et une elfe du ciel élue par les dieux.',
+      univers: 'Sur Terre, Ulgor, demi-frère de Lucifer, a sombré dans la folie et veut « supprimer toute vie sur Terre ». Face à lui : un guerrier élu « HEROS » de son royaume, un forgeron dont il a tué le père, une elfe du ciel élue par les dieux et une villageoise au bras mi-mécanique, mi-magique.',
       personnages: {
         albeorth: { titre: 'Guerrier au cœur d’or', lore: 'Élu « HEROS » de son royaume, il a vaincu toutes les menaces trouvées sur son passage. Son but : éradiquer le plus grand mal sur cette terre.' },
         darbur: { titre: 'Le meilleur forgeron de tous les temps', lore: 'C’est lui qui a créé l’épée de légende. Lors d’une expédition, Ulgor a tué son père : Darbur veut se venger.' },
         tane: { titre: 'Elfe du ciel', lore: 'Ses yeux du Phoenix lui permettent de ne jamais rater sa cible. Élue par les dieux, elle ne se souvient, en arrivant sur Terre, que d’une chose : « tuer Ulgor ».' },
         ulgor: { titre: 'Le Maître Corrompu', lore: 'Demi-frère de Lucifer, il s’est moqué de lui pendant sa chute, jusqu’à ce que la folie s’empare de lui. Une idée lui vint alors : « supprimer toute vie sur Terre ».' },
-        anna: { titre: 'La nouvelle venue de la version numérique', lore: '' }
+        anna: { titre: 'La nouvelle venue de la version numérique', lore: 'Son village, riche en magie, est souvent attaqué par des monstres : elle y a perdu un bras. Avec l’aide d’un nain forgeron, elle crée un bras mi-mécanique, mi-magique pour prouver qu’il peut se défendre.' }
       },
       regles: {
         principe: 'Des héros s’unissent contre Ulgor ou s’affrontent entre eux',

@@ -255,7 +255,7 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 
 .hero-bottom {
   display: grid;
-  grid-template-columns: minmax(280px, 440px) minmax(300px, 470px) 1fr;
+  grid-template-columns: minmax(280px, 460px) 1fr;
   gap: clamp(16px, 2.4vw, 32px);
   align-items: end;
 }
@@ -269,26 +269,6 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 .hero-card p { margin-bottom: .55em; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
-.terminal {
-  background: var(--ink); color: var(--cream);
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  font-family: var(--f-mono); font-size: .8rem;
-}
-.term-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #1d0d0e; }
-.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a2526; }
-.term-bar i:nth-child(1) { background: var(--red); }
-.term-bar span { margin-left: 8px; font-size: .72rem; opacity: .6; }
-.term-body { margin: 0; padding: 14px 16px 16px; min-height: 196px; white-space: pre-wrap; line-height: 1.6; }
-.term-body .k { color: #ff5f5f; }
-.term-body .s { color: #ffc0a8; }
-.term-body .p { color: #fee7e7; }
-.term-body .c { color: #8f6e6e; }
-.term-body .n { color: var(--teal); }
-.caret { display: inline-block; width: .6em; height: 1.05em; background: var(--red); vertical-align: -.18em; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
 .badge {
   justify-self: end;
@@ -1143,7 +1123,6 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
   .badge { width: 124px; }
   .hero-bottom { grid-template-columns: 1fr; }
   .badge { top: auto; bottom: auto; position: relative; right: auto; justify-self: end; margin-top: -10px; }
-  .terminal { display: none; }
   .marquees { height: 150px; }
   .vgrid { grid-template-columns: repeat(2, 1fr); }
   .vcard.wide { aspect-ratio: 1.43; }
@@ -1179,7 +1158,7 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee .track, .badge svg, .badge-arrow, .caret { animation: none; }
+  .marquee .track, .badge svg, .badge-arrow { animation: none; }
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
 
