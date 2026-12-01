@@ -1,0 +1,18 @@
+# Publié sur GitHub Pages (chrisgasq.github.io) : uniquement ce que le site utilise.
+# Tout le reste (dossiers d'origine Art/, Vectoriel/, Photos/…, notes, scripts) reste en local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/
+!/assets/
+
+# Captures de plateaux avec les fiches des héros : on y lirait les règles de Master
+/assets/img/master/arene-[234]*
+/assets/img/master/boss-[234]*
+# Fichiers non utilisés par le site et notes internes
+/assets/img/art/elden-ring-2*.jpg
+/assets/img/dailyquest/icone*.jpg
+/assets/img/master/embleme.webp
+/assets/**/*.md

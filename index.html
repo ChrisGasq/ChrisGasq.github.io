@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christopher Gasq — Développeur full stack & artiste</title>
+  <meta name="description" content="Portfolio de Christopher Gasq : développeur full stack en alternance chez Stellarr studio (BTS SIO), illustrateur vectoriel, peintre et photographe." />
+  <meta name="theme-color" content="#f20202" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f20202'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23fee7e7'%3ECG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Fond liquide -->
+  <canvas id="liquid" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Écran de chargement -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-line"><span class="mono">&gt; npm run portfolio</span></p>
+      <p class="loader-line"><span class="mono dim">compilation des calques…</span> <span class="mono" id="loader-pct">0%</span></p>
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-name">CHRISTOPHER<br />GASQ</p>
+    </div>
+  </div>
+
+  <!-- Curseur -->
+  <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="#hero" class="nav-logo" aria-label="Retour en haut">
+      <span class="logo-mark">CG</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#profil">Profil</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#vectoriel">Vectoriel</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#photo">Photos</a>
+      <a href="#projets">Projets</a>
+      <a href="#outils">Outils</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#profil">Profil</a><a href="#parcours">Parcours</a><a href="#vectoriel">Vectoriel</a><a href="#atelier">Atelier</a>
+    <a href="#photo">Photos</a><a href="#projets">Projets</a><a href="#outils">Outils</a><a href="#contact">Contact</a>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero" data-section="hero">
+      <div class="hero-top">
+        <span class="tag mono">Portfolio · 2026</span>
+        <span class="tag mono">Angers</span>
+      </div>
+
+      <h1 class="hero-name" aria-label="Christopher Gasq">
+        <span class="line line-1" data-split>CHRIS|TOPHER</span>
+        <span class="line line-2"><span class="outline" data-split>GASQ</span><em class="hero-role">développeur<br />&amp; artiste</em></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <div class="hero-card">
+          <p><strong>Développeur full stack</strong> en alternance chez <strong>Stellarr studio</strong>, en BTS SIO à My-Digital-School (Angers).</p>
+          <p>Passé par le commerce et une prépa d'art&nbsp;: je code des interfaces et je dessine des silhouettes.</p>
+          <div class="hero-cta">
+            <a href="#projets" class="btn btn-ink magnetic" data-cursor="go">Voir les projets</a>
+            <a href="#vectoriel" class="btn btn-ghost magnetic" data-cursor="go">La galerie</a>
+          </div>
+        </div>
+
+        <div class="terminal" aria-label="Fiche profil en TypeScript">
+          <div class="term-bar"><i></i><i></i><i></i><span>profil.ts</span></div>
+          <pre class="term-body"><code id="typed"></code><span class="caret"></span></pre>
+        </div>
+
+        <a href="#profil" class="badge" aria-label="Défiler vers le profil" data-cursor="go">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="circlePath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
+            <!-- textLength = circonférence (527,8) moins un espace : le texte fait exactement un tour -->
+            <text textLength="521" lengthAdjust="spacing"><textPath href="#circlePath">DÉVELOPPEUR ✺ ILLUSTRATEUR ✺ PHOTOGRAPHE ✺ PEINTRE ✺ </textPath></text>
+          </svg>
+          <span class="badge-arrow">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bandeaux -->
+    <div class="marquees" aria-hidden="true">
+      <div class="marquee m1"><div class="track">
+        <span>TYPESCRIPT ✺ NEXT.JS ✺ TAILWIND ✺ PRISMA ✺ ILLUSTRATOR ✺ PHOTOSHOP ✺ PROCREATE ✺ GOUACHE ✺ GRAVURE ✺ PHOTO ✺&nbsp;</span>
+        <span>TYPESCRIPT ✺ NEXT.JS ✺ TAILWIND ✺ PRISMA ✺ ILLUSTRATOR ✺ PHOTOSHOP ✺ PROCREATE ✺ GOUACHE ✺ GRAVURE ✺ PHOTO ✺&nbsp;</span>
+      </div></div>
+      <div class="marquee m2"><div class="track">
+        <span>LOGIQUE ✦ CRÉATION ✦ CODE ✦ COULEUR ✦ INTERFACES ✦ SILHOUETTES ✦ LOGIQUE ✦ CRÉATION ✦ CODE ✦ COULEUR ✦&nbsp;</span>
+        <span>LOGIQUE ✦ CRÉATION ✦ CODE ✦ COULEUR ✦ INTERFACES ✦ SILHOUETTES ✦ LOGIQUE ✦ CRÉATION ✦ CODE ✦ COULEUR ✦&nbsp;</span>
+      </div></div>
+    </div>
+
+    <!-- ============ PROFIL ============ -->
+    <section id="profil" class="section" data-section="profil">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" data-split>Profil</h2>
+        </header>
+
+        <div class="profil-grid">
+          <div class="profil-quote reveal">
+            <p class="statement">
+              <span class="ink">La logique</span><br />
+              <span class="ink">d'un côté,</span><br />
+              <span class="ink ink-red"><em>la création</em></span><br />
+              <span class="ink">de l'autre</span>
+            </p>
+          </div>
+
+          <div class="card paper profil-card reveal">
+            <p class="lead">Bac pro Commerce, une année de prépa d'art à Évreux, puis le code. Le développement réunit les deux choses que j'aime&nbsp;: la rigueur et le plaisir de créer.</p>
+            <dl class="facts mono">
+              <div><dt>poste</dt><dd>Développeur full stack — alternance</dd></div>
+              <div><dt>studio</dt><dd>Stellarr studio, depuis le 01/09/2026</dd></div>
+              <div><dt>école</dt><dd>BTS SIO · My-Digital-School, Angers</dd></div>
+              <div><dt>rythme</dt><dd>1 semaine en cours / 1 semaine en entreprise</dd></div>
+              <div><dt>base</dt><dd>Angers</dd></div>
+              <div><dt>langues</dt><dd>Français · Anglais intermédiaire</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Qualités">
+              <li>Organisé</li><li>Autonome</li><li>Créatif</li><li>Curieux</li><li>Observateur</li><li>Logique</li><li>Esprit d'équipe</li><li>Adaptable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section id="parcours" class="section" data-section="parcours">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" data-split>Parcours</h2>
+          <p class="sec-intro"><span class="ink-soft">Mon parcours, lu comme un <code>git log</code>&nbsp;: une branche pour le travail, une pour les études, qui se rejoignent en alternance</span></p>
+        </header>
+
+        <div class="gitlog reveal" role="list">
+          <div class="gl-head mono">
+            <span>$ git log --graph --all --oneline</span>
+            <span class="gl-legend"><i class="lg-work"></i>travail <i class="lg-study"></i>études</span>
+          </div>
+
+          <div class="gl-row merge" role="listitem">
+            <div class="gl-graph"><span class="lane l1 dot"></span><span class="lane l2 dot"></span><span class="bridge"></span></div>
+            <div class="gl-hash mono">a7c3f91</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref head">HEAD → alternance</span><span class="when">depuis 09/2026</span></p>
+              <p class="gl-title"><strong>Stellarr studio</strong> — Développeur full stack en alternance</p>
+              <p class="gl-sub">En parallèle du <strong>BTS SIO</strong> à My-Digital-School, Angers</p>
+            </div>
+          </div>
+
+          <div class="gl-row work" role="listitem">
+            <div class="gl-graph"><span class="lane l1 dot"></span><span class="lane l2"></span></div>
+            <div class="gl-hash mono">5e02b7d</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref">travail</span><span class="when">10/2025 – 08/2026</span></p>
+              <p class="gl-title"><strong>CELIO</strong>, Espace Anjou — Conseil client</p>
+              <p class="gl-sub">Demandes rapides, prise d'appels, gestion des conflits</p>
+            </div>
+          </div>
+
+          <div class="gl-row work" role="listitem">
+            <div class="gl-graph"><span class="lane l1 dot"></span><span class="lane l2"></span></div>
+            <div class="gl-hash mono">c41d9a0</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref">travail</span><span class="when">10/2024 – 02/2025</span></p>
+              <p class="gl-title"><strong>Maisons du Monde</strong>, Évreux — Conseil client</p>
+              <p class="gl-sub">Préparation de commandes, mise en avant des produits</p>
+            </div>
+          </div>
+
+          <div class="gl-row work" role="listitem">
+            <div class="gl-graph"><span class="lane l1 dot"></span><span class="lane l2"></span></div>
+            <div class="gl-hash mono">9b7e113</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref">travail</span><span class="when">11/2023 – 01/2024</span></p>
+              <p class="gl-title"><strong>Intermarché</strong>, Évreux — Mise en avant des produits</p>
+            </div>
+          </div>
+
+          <div class="gl-row work" role="listitem">
+            <div class="gl-graph"><span class="lane l1 dot"></span><span class="lane l2"></span></div>
+            <div class="gl-hash mono">3f8a6c2</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref">travail</span><span class="when">11/2021 – 02/2023</span></p>
+              <p class="gl-title"><strong>Cultura</strong>, Évreux — Conseil client</p>
+              <p class="gl-sub">Animation jeux &amp; art, gestion des commandes</p>
+            </div>
+          </div>
+
+          <div class="gl-row study" role="listitem">
+            <div class="gl-graph"><span class="lane l1 fork"></span><span class="lane l2 dot"></span></div>
+            <div class="gl-hash mono">e19c4d5</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref study">études</span><span class="when">2020 – 2021</span></p>
+              <p class="gl-title"><strong>École préparatoire d'art</strong> — Solange-Baudoux, Évreux</p>
+              <p class="gl-sub">Dessin, peinture, gouache, gravure</p>
+            </div>
+          </div>
+
+          <div class="gl-row study last" role="listitem">
+            <div class="gl-graph"><span class="lane l2 dot root"></span></div>
+            <div class="gl-hash mono">0000001</div>
+            <div class="gl-body">
+              <p class="gl-ref mono"><span class="ref study">études</span><span class="when">2017 – 2020</span></p>
+              <p class="gl-title"><strong>Bac pro Commerce</strong>, mention Bien — Sainte-Agnès, Vernon</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VECTORIEL ============ -->
+    <section id="vectoriel" class="section" data-section="vectoriel">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" data-split>Vectoriel</h2>
+          <p class="sec-intro"><span class="ink-soft">Silhouettes, aplats et marbrures&nbsp;: <b>survole</b> une œuvre, le fond prend sa palette&nbsp;; <b>clique</b>, elle se décompile en calques</span></p>
+        </header>
+        <div class="vgrid" id="vgrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ATELIER ============ -->
+    <section id="atelier" class="atelier" data-section="atelier">
+      <div class="atelier-sticky">
+        <header class="sec-head wrap">
+          <h2 class="sec-title" data-split>Atelier</h2>
+          <p class="sec-intro"><span class="ink-soft">Toile, bois, gravure, crayon&nbsp;: le fait-main, loin de l'écran</span></p>
+        </header>
+        <div class="atelier-track" id="atelier-track"></div>
+        <div class="atelier-progress mono"><span id="atelier-count">01</span> / <span id="atelier-total">10</span></div>
+      </div>
+    </section>
+
+    <!-- ============ PHOTO ============ -->
+    <section id="photo" class="section" data-section="photo">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" data-split>Photos</h2>
+        </header>
+
+        <div class="photo-grid">
+          <article class="studio reveal">
+            <div class="studio-stage" data-cursor="voir">
+              <img id="studio-img" src="assets/img/photos/scandal-3-sm.jpg" alt="Packshot du parfum Scandal sous lumière violette" />
+            </div>
+            <div class="studio-panel">
+              <p class="mono kicker">Studio · packshot</p>
+              <h3>Scandal</h3>
+              <p>Mise en lumière d'un flacon&nbsp;: fond, contre-jour, gélatine colorée. Change la prise, le fond suit la lumière.</p>
+              <div class="studio-switch" role="tablist" aria-label="Choisir une prise"></div>
+            </div>
+          </article>
+
+          <article class="live reveal">
+            <p class="mono kicker">Concert</p>
+            <h3>Granel</h3>
+            <div class="live-pair">
+              <figure data-group="live" data-index="0" data-cursor="voir"><img src="assets/img/photos/granel-1-sm.jpg" alt="Granel sur scène, lumière violette, public les mains levées" loading="lazy" /></figure>
+              <figure data-group="live" data-index="1" data-cursor="voir"><img src="assets/img/photos/granel-2-sm.jpg" alt="Granel en plein saut dans la fumée de scène" loading="lazy" /></figure>
+            </div>
+          </article>
+
+          <article class="figurine reveal" data-group="fig" data-index="0" data-cursor="voir">
+            <img src="assets/img/photos/soldat-76-rouge-sm.jpg" alt="Figurine Soldat 76 éclairée en rouge" loading="lazy" />
+            <div class="fig-cap"><p class="mono kicker">Figurine</p><h3>Soldat 76</h3><p>Une seule source, rouge</p></div>
+          </article>
+        </div>
+
+        <!-- Presse -->
+        <article class="presse reveal" id="presse" data-section="presse">
+          <div class="presse-pages" data-cursor="lire">
+            <figure class="page pg1" data-group="press" data-index="0"><img src="assets/img/articles/mon-premier-1-sm.jpg" alt="Article « Les arts appliqués », page 1" loading="lazy" /></figure>
+            <figure class="page pg2" data-group="press" data-index="1"><img src="assets/img/articles/mon-premier-2-sm.jpg" alt="Article « La prépa de la Maison des arts #2 », photo d'atelier" loading="lazy" /></figure>
+            <figure class="page pg3" data-group="press" data-index="2"><img src="assets/img/articles/mon-premier-3-sm.jpg" alt="Article, texte de l'interview" loading="lazy" /></figure>
+          </div>
+          <div class="presse-text">
+            <p class="mono kicker">Presse · mon premier article</p>
+            <h3>La prépa de la Maison des arts</h3>
+            <blockquote>« Depuis septembre, je découvre une multitude de disciplines artistiques »</blockquote>
+            <p>Reportage sur la classe préparatoire de Solange-Baudoux, à Évreux&nbsp;: j'y suis interviewé pendant un atelier de gouache.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROJETS ============ -->
+    <section id="projets" class="section" data-section="projets">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" data-split>Projets</h2>
+        </header>
+
+        <!-- DailyQuest -->
+        <article class="project dq reveal">
+          <div class="dq-text">
+            <div class="dq-title">
+              <img src="assets/img/dailyquest/app-icon.png" alt="Icône de l'application DailyQuest" class="dq-icon" width="72" height="72" />
+              <div>
+                <p class="mono kicker">Application mobile</p>
+                <h3>DailyQuest</h3>
+              </div>
+            </div>
+            <p class="dq-pitch">Ta to-do list devient un <span class="hl">RPG</span></p>
+            <p>Chaque mission accomplie rapporte de l'EXP, fait monter de niveau et débloque des titres. Profil, séries, historique et un mode admin.</p>
+            <div class="xp">
+              <div class="xp-top mono"><span>Cytusio · LVL 12</span><span><b id="xp-val">0</b> / 14 EXP</span></div>
+              <div class="xp-bar"><span id="xp-fill"></span></div>
+            </div>
+            <ul class="feat mono">
+              <li><b>8</b> thèmes&nbsp;: Héros, Nature, Démon, Pirate, Steampunk, Samouraï, Ancien, Cyberpunk</li>
+              <li><b>5</b> catégories&nbsp;: Travail, Santé, Études, Personnel, Développement</li>
+              <li><b>Titres</b>&nbsp;: d'Aventurier à Légende absolue (LVL 999)</li>
+            </ul>
+          </div>
+          <div class="phones" data-cursor="voir">
+            <figure class="phone p1" data-group="dq" data-index="0"><img src="assets/img/dailyquest/acceuil-sm.jpg" alt="DailyQuest — écran d'accueil avec la liste des quêtes" loading="lazy" /></figure>
+            <figure class="phone p2" data-group="dq" data-index="1"><img src="assets/img/dailyquest/nouvelle-mission-sm.jpg" alt="DailyQuest — création d'une nouvelle mission" loading="lazy" /></figure>
+            <figure class="phone p3" data-group="dq" data-index="2"><img src="assets/img/dailyquest/themes-sm.jpg" alt="DailyQuest — choix parmi huit thèmes" loading="lazy" /></figure>
+            <figure class="phone p4" data-group="dq" data-index="3"><img src="assets/img/dailyquest/profil-sm.jpg" alt="DailyQuest — profil et statistiques" loading="lazy" /></figure>
+            <figure class="phone p5" data-group="dq" data-index="4"><img src="assets/img/dailyquest/999-sm.jpg" alt="DailyQuest — compte admin niveau 999, thème doré" loading="lazy" /></figure>
+          </div>
+        </article>
+
+        <!-- Master : carte d'aperçu, le contenu complet s'ouvre dans le dossier plein écran -->
+        <article class="project master reveal" id="master" data-section="master" aria-labelledby="ms-title">
+          <div class="ms-visual">
+            <button class="ms-art" type="button" data-ds-open="jeu" data-cursor="ouvrir" aria-label="Ouvrir le dossier Master">
+              <img src="assets/img/master/key-art-sm.jpg" alt="" width="1100" height="619" loading="lazy" />
+            </button>
+            <div class="ms-fan" role="group" aria-label="Les personnages de Master">
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="tane" style="--c:#d0247f" aria-label="Tane"><img src="assets/img/master/tane-sm.jpg" alt="" loading="lazy" /><span>Tane</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="albeorth" style="--c:#2d62d6" aria-label="Albéorth"><img src="assets/img/master/albeorth-sm.jpg" alt="" loading="lazy" /><span>Albéorth</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="ulgor" style="--c:#d4141f" aria-label="Ulgor, le boss"><img src="assets/img/master/ulgor-sm.jpg" alt="" loading="lazy" /><span>Ulgor</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="darbur" style="--c:#c97424" aria-label="Darbur"><img src="assets/img/master/darbur-sm.jpg" alt="" loading="lazy" /><span>Darbur</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="anna" style="--c:#8a3ae0" aria-label="Anna"><img src="assets/img/master/anna-sm.jpg" alt="" loading="lazy" /><span>Anna</span></button>
+            </div>
+          </div>
+          <div class="ms-text">
+            <p class="mono kicker">Jeu de société · version numérique</p>
+            <h3 class="ms-title" id="ms-title">Master</h3>
+            <p class="ms-pitch">Inventé en une nuit blanche</p>
+            <p>Des années plus tard, j'en ai fait un vrai jeu de société, puis une version numérique. Règles, dessins, univers et musiques&nbsp;: tout est de moi.</p>
+            <ul class="ms-facts mono">
+              <li><b>5</b> personnages</li><li><b>2</b> modes</li><li><b>3</b> dés</li><li><b>3</b> musiques</li>
+            </ul>
+            <button class="btn btn-gold magnetic" type="button" data-ds-open="jeu" data-cursor="go">Ouvrir le dossier</button>
+            <div class="player" data-player>
+              <button class="pl-toggle" type="button" aria-label="Lancer la musique" aria-pressed="false"><span class="pl-ico" aria-hidden="true"></span></button>
+              <div class="pl-meta"><b class="pl-title">Bande-son</b><small class="pl-sub mono">3 morceaux · lecture aléatoire</small></div>
+              <div class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <button class="pl-next" type="button" aria-label="Morceau suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5z M16.5 5.5h2.6v13h-2.6z" fill="currentColor"/></svg></button>
+              <label class="pl-vol" title="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2z" fill="currentColor"/><path class="pl-wave" d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="range" min="0" max="100" step="1" value="30" aria-label="Volume de la musique" /></label>
+              <div class="pl-bar" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ OUTILS ============ -->
+    <section id="outils" class="section" data-section="outils">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" data-split>Inventaire</h2>
+        </header>
+
+        <div class="inventory reveal">
+          <div class="inv-grid" id="inv-grid"></div>
+          <aside class="inv-info" id="inv-info" aria-live="polite">
+            <p class="mono kicker" id="inv-cat">Survole un objet</p>
+            <h3 id="inv-name">Inventaire</h3>
+            <p id="inv-desc">Les outils que j'utilise, du code à l'atelier.</p>
+            <p class="inv-credit mono">Logos&nbsp;: marques de leurs propriétaires respectifs. Logo Git par Jason Long, CC&nbsp;BY&nbsp;3.0.</p>
+          </aside>
+        </div>
+
+        <div class="interests reveal">
+          <p class="mono kicker">Centres d'intérêt</p>
+          <ul>
+            <li>🎮 Jeux vidéo</li><li>🎲 Création d'un jeu de société</li><li>🎨 Art graphique</li><li>📷 Photographie</li><li>🎧 Musique</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact" data-section="contact">
+      <div class="wrap">
+        <h2 class="contact-title">
+          <span class="line" data-split>ON CRÉE</span>
+          <span class="line" data-split>QUELQUE</span>
+          <span class="line"><span class="outline" data-split>CHOSE&nbsp;?</span></span>
+        </h2>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/christopher-gasq/" target="_blank" rel="noopener" class="big-link magnetic" data-cursor="go">
+            <span class="mono">01</span> LinkedIn <span class="arrow">↗</span>
+          </a>
+          <a href="https://github.com/ChrisGasq" target="_blank" rel="noopener" class="big-link magnetic" data-cursor="go">
+            <span class="mono">02</span> GitHub <span class="arrow">↗</span>
+          </a>
+        </div>
+        <p class="contact-meta mono"><span>Angers</span><span>Alternance chez Stellarr studio · BTS SIO</span></p>
+      </div>
+      <footer class="footer mono">
+        <span>© 2026 Christopher Gasq</span>
+        <span class="konami">↑↑↓↓←→←→ B A</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Visionneuse -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse" aria-hidden="true">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Fermer">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Précédent">←</button>
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Suivant">→</button>
+    <div class="lb-inner">
+      <div class="lb-stage" id="lb-stage">
+        <div class="lb-stack" id="lb-stack"></div>
+      </div>
+      <aside class="lb-panel" id="lb-panel">
+        <p class="mono kicker" id="lb-kicker"></p>
+        <h3 id="lb-title"></h3>
+        <div id="lb-extra"></div>
+      </aside>
+    </div>
+  </div>
+
+
+  <!-- Dossier Master (plein écran, contenu généré par js/master.js) -->
+  <div class="dossier" id="dossier" role="dialog" aria-modal="true" aria-labelledby="ds-title" aria-hidden="true">
+    <div class="ds-frame">
+      <header class="ds-head">
+        <div class="ds-brand">
+          <img src="assets/img/master/embleme-sm.jpg" alt="" width="52" height="52" />
+          <div>
+            <p class="mono ds-kicker">Dossier · jeu de société</p>
+            <h2 class="ds-title" id="ds-title">Master</h2>
+          </div>
+        </div>
+        <nav class="ds-tabs" role="tablist" aria-label="Rubriques du dossier Master">
+          <button role="tab" type="button" id="tab-jeu" data-tab="jeu" aria-controls="ds-jeu" aria-selected="true">Le jeu</button>
+          <button role="tab" type="button" id="tab-perso" data-tab="perso" aria-controls="ds-perso" aria-selected="false" tabindex="-1">Personnages</button>
+          <button role="tab" type="button" id="tab-regles" data-tab="regles" aria-controls="ds-regles" aria-selected="false" tabindex="-1">Règles</button>
+          <button role="tab" type="button" id="tab-plateaux" data-tab="plateaux" aria-controls="ds-plateaux" aria-selected="false" tabindex="-1">Plateaux</button>
+        </nav>
+        <div class="player ds-player" data-player>
+          <button class="pl-toggle" type="button" aria-label="Lancer la musique" aria-pressed="false"><span class="pl-ico" aria-hidden="true"></span></button>
+          <div class="pl-meta"><b class="pl-title">Bande-son</b><small class="pl-sub mono">3 morceaux · lecture aléatoire</small></div>
+          <div class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="pl-next" type="button" aria-label="Morceau suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13l9.5-6.5z M16.5 5.5h2.6v13h-2.6z" fill="currentColor"/></svg></button>
+              <label class="pl-vol" title="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2z" fill="currentColor"/><path class="pl-wave" d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="range" min="0" max="100" step="1" value="30" aria-label="Volume de la musique" /></label>
+          <div class="pl-bar" aria-hidden="true"><span></span></div>
+        </div>
+        <button class="ds-close" id="ds-close" type="button" aria-label="Fermer le dossier">✕</button>
+      </header>
+      <div class="ds-body">
+        <section class="ds-panel" id="ds-jeu" role="tabpanel" aria-labelledby="tab-jeu" tabindex="0"></section>
+        <section class="ds-panel" id="ds-perso" role="tabpanel" aria-labelledby="tab-perso" tabindex="0" hidden></section>
+        <section class="ds-panel" id="ds-regles" role="tabpanel" aria-labelledby="tab-regles" tabindex="0" hidden></section>
+        <section class="ds-panel" id="ds-plateaux" role="tabpanel" aria-labelledby="tab-plateaux" tabindex="0" hidden></section>
+      </div>
+    </div>
+  </div>
+  <!-- Filtre SVG « liquéfier » -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="liquify" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="7" result="n" />
+      <feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="liquify-img" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence id="turb-img" type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="3" result="n" />
+      <feDisplacementMap id="disp-img" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <script src="js/data.js"></script>
+  <script src="js/liquid.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/master.js"></script>
+</body>
+</html>
