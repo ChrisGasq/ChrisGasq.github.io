@@ -142,7 +142,22 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
   transition: transform .6s var(--ease), background .3s;
   box-shadow: 0 0 0 2px rgba(254, 231, 231, .55);
 }
-.nav-links, .nav-burger { outline: 2px solid rgba(254, 231, 231, .45); outline-offset: 0; }
+.nav-links, .nav-burger, .nav-social { outline: 2px solid rgba(254, 231, 231, .45); outline-offset: 0; }
+/* liens vers GitHub et LinkedIn, à droite de l'en-tête (logos laissés en blanc, comme le demandent les marques) */
+.nav-social {
+  display: flex; gap: 2px;
+  background: var(--ink);
+  padding: 5px; border-radius: 999px;
+  box-shadow: 4px 4px 0 rgba(11, 2, 3, .25);
+}
+.nav-social a {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  color: #fff;
+  transition: background .25s, transform .3s var(--ease);
+}
+.nav-social a:hover, .nav-social a:focus-visible { background: var(--red); transform: translateY(-1px); }
+.nav-social svg { width: 18px; height: 18px; display: block; }
 .nav-logo:hover .logo-mark { transform: rotate(-360deg); background: var(--red); }
 .nav-links {
   display: flex; gap: 2px;
