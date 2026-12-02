@@ -257,6 +257,13 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 .hero-name .br { display: none; }
 .hero-name .line-2 { display: flex; align-items: center; gap: .18em; }
 .outline { color: transparent; -webkit-text-stroke: .028em var(--ink); }
+/* Grands titres : fin contour crème (dessiné derrière les lettres) pour qu'ils restent
+   lisibles quand l'encre noire du fond liquide passe dessous */
+.sec-title, .contact-title { -webkit-text-stroke: .07em var(--cream); paint-order: stroke fill; }
+.hero-name .line-1 { -webkit-text-stroke: .055em var(--cream); paint-order: stroke fill; }
+.hero-name .outline, .contact-title .outline {
+  filter: drop-shadow(.03em 0 0 var(--cream)) drop-shadow(-.03em 0 0 var(--cream)) drop-shadow(0 .03em 0 var(--cream)) drop-shadow(0 -.03em 0 var(--cream));
+}
 .hero-name .char { transform-origin: 50% 100%; }
 .hero-role {
   font-family: var(--f-serif); font-style: normal; font-weight: 400;
