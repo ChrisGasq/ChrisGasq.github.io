@@ -75,10 +75,9 @@ window.PORTFOLIO = {
       { name: 'Ulgor', boss: true, faces: ['Attaque', '−10 PV à Ulgor', 'Dégâts de zone', 'Vulnérable', 'Retire une carte', 'Saute un tour'] }
     ],
     // plateaux de la version numérique : mode -> nombre de héros -> image + héros présents
-    // (seuls les terrains vides sont montrés)
     boards: {
-      arene: { 0: ['carte-arene', []] },
-      boss:  { 0: ['carte-boss', []] }
+      arene: { 2: ['arene-2', ['Tane', 'Anna']], 3: ['arene-3', ['Albéorth', 'Darbur', 'Anna']], 4: ['arene-4', ['Tane', 'Albéorth', 'Darbur', 'Anna']], 0: ['carte-arene', []] },
+      boss:  { 2: ['boss-2', ['Tane', 'Darbur']], 3: ['boss-3', ['Tane', 'Albéorth', 'Darbur']], 4: ['boss-4', ['Tane', 'Albéorth', 'Darbur', 'Anna']], 0: ['carte-boss', []] }
     }
   },
 

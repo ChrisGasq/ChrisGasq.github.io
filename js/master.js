@@ -302,7 +302,7 @@
   S.groups['master-plateaux'] = BOARD_LIST.map(b => ({
     src: `${IMG}${b.slug}.webp`, ratio: b.slug.startsWith('carte') ? 1448 / 1086 : 2000 / 1397,
     kicker: 'Master · ' + (b.mode === 'boss' ? 'Tous contre un' : 'Arène'),
-    title: b.n ? `${b.n} héros` : (b.mode === 'boss' ? 'Le terrain du boss' : 'L’arène'),
+    title: b.n ? `${b.n} héros` : 'Plateau vide',
     text: boardCaption(b)
   }));
   S.groups['master-jeu'] = [
