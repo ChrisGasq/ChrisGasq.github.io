@@ -113,7 +113,7 @@
 
   // Les lettres se déforment comme un liquide à l'approche du curseur.
   const heroSection = $('#hero');
-  const jelly = $$('.hero-name .char').map(el => ({ el, x: 0, y: 0, w: 0, h: 0, ty: 0, y0: 0, sy: 1 }));
+  const jelly = $$('.hero-name .char').map(el => ({ el, line: el.closest('.line'), x: 0, y: 0, w: 0, h: 0, ty: 0, y0: 0, sy: 1 }));
   let heroPointer = null, heroVisible = true, jellyActive = false, jellyReady = false;
   function measureJelly() {
     jelly.forEach(j => { j.x = j.el.offsetLeft; j.y0 = j.el.offsetTop; j.w = j.el.offsetWidth; j.h = j.el.offsetHeight; });
@@ -135,7 +135,8 @@
     const hr = heroSection.getBoundingClientRect();
     const sigma = Math.max(110, window.innerWidth * 0.085);
     jelly.forEach(j => {
-      const cx = hr.left + j.x + j.w / 2, cy = hr.top + j.y0 + j.h / 2;
+      // _py : décalage de la ligne par la parallaxe (offsetTop ne le voit pas)
+      const cx = hr.left + j.x + j.w / 2, cy = hr.top + j.y0 + j.h / 2 + ((j.line && j.line._py) || 0);
       const dx = heroPointer.x - cx, dy = heroPointer.y - cy;
       const inf = Math.exp(-(dx * dx + dy * dy) / (2 * sigma * sigma));
       const ty = -inf * j.h * 0.11, tsy = 1 + inf * 0.24;   // pas d’inclinaison : elle ressemblerait à de l’italique
@@ -242,6 +243,7 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     updateAtelier();
+    parallax.update();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -299,7 +301,6 @@
     fig.dataset.cursor = 'décompiler';
     const sw = v.layers.map(([h, p]) => `<i style="flex:${Math.max(p, 2)};background:${h}"></i>`).join('');
     fig.innerHTML = `
-      <span class="vc-num">${String(i + 1).padStart(2, '0')}</span>
       <img src="${IMG}vectoriel/${v.slug}-sm.jpg" alt="${v.title} — ${v.sub}" loading="lazy" width="${v.w}" height="${v.h}" />
       <figcaption class="vc-cap"><h3>${v.title}</h3><p>${v.sub}</p><div class="vc-sw">${sw}</div></figcaption>`;
     vgrid.appendChild(fig);
@@ -326,8 +327,6 @@
      ------------------------------------------------------------------ */
   const atelier = $('#atelier');
   const track = $('#atelier-track');
-  const counter = $('#atelier-count');
-  $('#atelier-total').textContent = String(D.atelier.length).padStart(2, '0');
   D.atelier.forEach((a, i) => {
     const fig = document.createElement('figure');
     fig.className = 'frame';
@@ -338,7 +337,6 @@
     fig.setAttribute('role', 'button');
     fig.setAttribute('aria-label', `${a.title} — ${a.tech}`);
     fig.innerHTML = `
-      <span class="fnum">${String(i + 1).padStart(2, '0')}</span>
       <div class="pic"><img src="${IMG}art/${a.src}-sm.jpg" alt="${a.title}, ${a.tech.toLowerCase()}" loading="lazy" />
       ${a.alt ? `<img class="alt" src="${IMG}art/${a.alt}-sm.jpg" alt="" loading="lazy" />` : ''}</div>
       <figcaption><b>${a.title}</b><span>${a.tech}</span></figcaption>`;
@@ -360,7 +358,6 @@
     const span = atelier.offsetHeight - innerHeight;
     const p = clamp((scrollY - top) / span, 0, 1);
     track.style.transform = `translate3d(${(-p * atelierTravel).toFixed(1)}px, 0, 0)`;
-    counter.textContent = String(Math.round(p * (D.atelier.length - 1)) + 1).padStart(2, '0');
   }
   window.addEventListener('resize', layoutAtelier);
   window.addEventListener('load', layoutAtelier);
@@ -373,16 +370,85 @@
   const studioSwitch = $('.studio-switch');
   const dispImg = $('#disp-img');
   let studioIdx = 2;
-  D.scandal.forEach((s, i) => {
+  // texte lisible sur la couleur de remplissage (foncé sur couleur claire, clair sur couleur foncée)
+  const inkOn = hex => {
+    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#07030c' : '#fff';
+  };
+  // Chaque bouton contient un « liquide » de sa couleur (l'ancienne pastille), qui monte
+  // pendant la pose de la prise affichée puis se vide quand on passe à la suivante.
+  const studioBtns = D.scandal.map((s, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', i === studioIdx);
-    b.innerHTML = `<i style="background:${s.pal[0]}"></i>${s.label}`;
-    b.addEventListener('click', () => setStudio(i));
+    b.style.setProperty('--c', s.pal[0]);
+    b.style.setProperty('--fg', inkOn(s.pal[0]));
+    b.innerHTML = `<span class="sw-lbl">${s.label}</span><span class="sw-fill" aria-hidden="true"><span class="sw-lbl">${s.label}</span></span>`;
+    b.addEventListener('click', () => { setStudio(i); studioAuto.restart(); });
     studioSwitch.appendChild(b);
     const pre = new Image(); pre.src = `${IMG}photos/${s.src}-sm.jpg`;
+    return { b, fill: $('.sw-fill', b), level: 0, phase: i * 1.7 };
   });
+
+  // Défilement automatique des prises + niveau du liquide
+  const studioAuto = (function () {
+    const DUR = 5200;   // durée d'affichage d'une prise (ms)
+    const studioCard = $('.studio');
+    let t = 0, last = 0, raf = 0, visible = false, hover = false;
+    const paused = () => hover || lb.open || document.documentElement.classList.contains('dossier-open');
+
+    function draw(now) {
+      studioBtns.forEach((o, i) => {
+        const lv = clamp(o.level, 0, 1);
+        if (lv <= 0.001) { o.fill.style.clipPath = 'inset(100% 0 0 0)'; return; }
+        if (lv >= 0.999) { o.fill.style.clipPath = 'none'; return; }
+        // surface ondulée : la vague est plus forte à mi-hauteur, nulle vide ou plein
+        const amp = 9 * Math.sin(Math.PI * lv) + 2;
+        const base = (1 - lv) * 100;
+        const pts = ['0% 100%', '100% 100%'];
+        for (let k = 12; k >= 0; k--) {
+          const x = k / 12;
+          const y = base + amp * Math.sin(x * Math.PI * 2.2 + now / 260 + o.phase) * 0.5
+                         + amp * Math.sin(x * Math.PI * 4.1 - now / 410 + o.phase) * 0.25;
+          pts.push(`${(x * 100).toFixed(1)}% ${clamp(y, -5, 105).toFixed(1)}%`);
+        }
+        o.fill.style.clipPath = `polygon(${pts.join(',')})`;
+      });
+    }
+    function loop(now) {
+      raf = 0;
+      const dt = last ? Math.min(64, now - last) : 16;
+      last = now;
+      if (!paused()) t += dt / DUR;
+      if (t >= 1) { t = 0; setStudio((studioIdx + 1) % studioBtns.length); }
+      studioBtns.forEach((o, i) => {
+        // la prise affichée se remplit au rythme du minuteur, les autres se vident
+        o.level = i === studioIdx
+          ? (o.level > t ? Math.max(t, o.level - dt / 260) : t)
+          : Math.max(0, o.level - dt / 380);
+      });
+      draw(now);
+      if (visible) raf = requestAnimationFrame(loop);
+    }
+    function start() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
+
+    if (reduceMotion) {
+      // pas de défilement automatique : la prise choisie est simplement pleine
+      const still = () => { studioBtns.forEach((o, i) => { o.level = i === studioIdx ? 1 : 0; }); draw(0); };
+      still();
+      return { restart: still };
+    }
+    studioCard.addEventListener('pointerenter', () => { hover = true; });
+    studioCard.addEventListener('pointerleave', () => { hover = false; });
+    // pause au clavier seulement (un clic/tap laisse le focus sur le bouton)
+    studioCard.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hover = true; });
+    studioCard.addEventListener('focusout', () => { hover = false; });
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0.25 }).observe(studioCard);
+    draw(0);
+    return { restart() { t = 0; } };
+  })();
+
   function setStudio(i) {
     if (i === studioIdx) return;
     studioIdx = i;
@@ -536,7 +602,7 @@
     stack.className = 'lb-stack';
     stack.style.transform = '';
     stack.innerHTML = '';
-    if (item.type === 'vec') return renderVec(item.v, lb.idx);
+    if (item.type === 'vec') return renderVec(item.v);
 
     fitStack(item.ratio || 1);
     const img = new Image();
@@ -551,7 +617,7 @@
     setOverride(item.pal ? { pal: item.pal } : null);
   }
 
-  function renderVec(v, i) {
+  function renderVec(v) {
     fitStack(v.w / v.h);
     const base = new Image();
     base.className = 'base';
@@ -568,7 +634,7 @@
     });
     setOverride(v);
 
-    lbKicker.textContent = `Vectoriel · ${String(i + 1).padStart(2, '0')} · ${v.sub}`;
+    lbKicker.textContent = `Vectoriel · ${v.sub}`;
     lbTitle.textContent = v.title;
     const max = Math.max(...v.layers.map(l => l[1]));
     const rows = v.layers.map(([h, p], k) =>
@@ -642,6 +708,91 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+
+  /* ------------------------------------------------------------------
+     Parallaxe au défilement
+     ------------------------------------------------------------------ */
+  // Deux familles :
+  //  - « couches » : l'élément glisse verticalement à sa propre vitesse
+  //    (s > 0 : il traîne derrière, comme un plan éloigné ; s < 0 : il passe devant) ;
+  //  - « fenêtres » : l'image bouge à l'intérieur de son cadre (overflow caché),
+  //    agrandie juste assez pour ne jamais laisser voir le bord.
+  // On passe par la propriété CSS `translate`, indépendante de `transform` :
+  // les rotations, survols et apparitions existants ne sont pas touchés.
+  const parallax = (function () {
+    if (reduceMotion || !CSS.supports('translate', '0 1px')) return { update() {} };
+    const items = [];
+    // top : élément du premier écran, à sa place exacte quand la page est tout en haut
+    const layer = (sel, s, top) => $$(sel).forEach(el => items.push({ el, box: el, s, win: 0, top: !!top }));
+    const windowed = (sel, s, zoom) => $$(sel).forEach(el => {
+      el.classList.add('px-img');
+      el.style.setProperty('--px-zoom', zoom);
+      items.push({ el, box: el.parentElement, s, win: (zoom - 1) / 2 });
+    });
+
+    // Accueil : le nom s'éloigne (les deux lignes s'écartent sans se chevaucher),
+    // la carte de présentation passe devant
+    layer('.hero-top', 0.08, true);
+    layer('.hero-name .line-1', 0.15, true);
+    layer('.hero-name .line-2', 0.2, true);
+    layer('.hero-card', -0.05, true);
+    layer('.badge', 0.12, true);
+    layer('.marquee.m1', -0.05);
+    layer('.marquee.m2', 0.05);
+    // Titres de section (sauf l'atelier, épinglé) : ils traînent derrière le contenu
+    layer('.section .sec-title', 0.1);
+    layer('.section .sec-intro', 0.06);
+    layer('.statement', 0.1);
+    layer('.profil-card', -0.05);
+    // Projets : éventail de téléphones en profondeur
+    layer('.phone.p1, .phone.p5', 0.1);
+    layer('.phone.p2, .phone.p4', 0.05);
+    layer('.phone.p3', -0.04);
+    // Presse : pages superposées
+    layer('.pg2', 0.12);
+    layer('.pg1', 0.05);
+    layer('.pg3', -0.05);
+    // Contact : le titre d'un bloc (ses lignes, très serrées, se chevaucheraient)
+    layer('.contact-title', 0.08);
+    // Images dans leur cadre
+    windowed('.vcard img', 0.12, 1.16);
+    windowed('.live-pair img', 0.1, 1.14);
+    windowed('.figurine img', 0.12, 1.16);
+    windowed('.ms-art img', 0.08, 1.12);
+
+    const grain = $('.grain');
+    let raf = 0;
+    function frame() {
+      raf = 0;
+      const vh = innerHeight, y = scrollY;
+      const k = mqDesktop.matches ? 1 : 0.6;   // plus discret sur mobile
+      // 1) lectures (toutes d'abord, pour un seul calcul de mise en page)
+      const reads = items.map(it => {
+        const r = it.box.getBoundingClientRect();
+        const own = it.box === it.el ? (it.el._py || 0) : 0;
+        return { top: r.top - own, h: r.height };
+      });
+      // 2) écritures
+      items.forEach((it, i) => {
+        const { top, h } = reads[i];
+        if (!h || top > vh * 1.6 || top + h < -vh * 0.6) return;   // hors de l'écran : on ne touche à rien
+        // un élément du premier écran part de sa place (décalage nul en haut de page),
+        // les autres sont à leur place quand ils passent au milieu de l'écran
+        const anchor = it.top ? top + y + h / 2 : vh / 2;
+        const d = top + h / 2 - anchor;
+        let py = -d * it.s * k;
+        if (it.win) { const m = it.win * h; py = clamp(py, -m, m); }
+        it.el._py = py;
+        it.el.style.translate = `0 ${py.toFixed(1)}px`;
+      });
+      if (grain) grain.style.backgroundPosition = `0 ${(-y * 0.25).toFixed(1)}px`;
+    }
+    const update = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    document.documentElement.classList.add('has-parallax');
+    return { update };
+  })();
 
   /* ------------------------------------------------------------------
      Divers : toast, Konami, console
