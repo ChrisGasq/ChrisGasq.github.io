@@ -357,12 +357,16 @@
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
   /* ---------- interaction ---------- */
+  // hauteur de référence stable (celle du canevas, en 100lvh) : sur mobile,
+  // window.innerHeight varie quand la barre d'adresse se masque, ce qui
+  // décalait le pointeur et la vitesse de défilement.
+  let refH = window.innerHeight;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
   const mouse = { x: -10, y: -10, vx: 0, vy: 0, tx: -10, ty: -10, lastT: 0, has: false };
   window.addEventListener('pointermove', e => {
-    const h = window.innerHeight;
-    const nx = e.clientX / h, ny = 1 - e.clientY / h;
+    const nx = e.clientX / refH, ny = 1 - e.clientY / refH;
     const now = performance.now();
-    if (mouse.has) {
+    if (mouse.has && now - mouse.lastT < 100) {
       const dt = Math.max(8, now - mouse.lastT) / 1000;
       mouse.vx += ((nx - mouse.tx) / dt - mouse.vx) * 0.35;
       mouse.vy += ((ny - mouse.ty) / dt - mouse.vy) * 0.35;
@@ -370,20 +374,43 @@
     mouse.tx = nx; mouse.ty = ny; mouse.lastT = now; mouse.has = true;
   }, { passive: true });
 
-  // clic sur le fond (hors éléments interactifs) : une goutte tombe
+  const BLOCK = 'a, button, input, [data-cursor], .card, .project, .terminal, .gitlog, .inventory, .lightbox, .vcard, .frame, .studio, .live, .presse, .figurine, .hero-card, .nav';
+  let downPt = null;
   window.addEventListener('pointerdown', e => {
-    if (e.target.closest('a, button, input, [data-cursor], .card, .project, .terminal, .gitlog, .inventory, .lightbox, .vcard, .frame, .studio, .live, .presse, .figurine, .hero-card, .nav')) return;
-    const h = window.innerHeight;
-    dropFlip++;
-    drop(e.clientX / h, 1 - e.clientY / h, e.shiftKey ? 'ink' : (dropFlip % 2 ? 'cream' : 'red'));
+    if (e.pointerType !== 'mouse') {
+      // doigt posé : on « téléporte » le pointeur sans créer de vitesse fantôme
+      const nx = e.clientX / refH, ny = 1 - e.clientY / refH;
+      mouse.x = mouse.tx = nx; mouse.y = mouse.ty = ny;
+      mouse.vx = mouse.vy = 0; mouse.lastT = performance.now(); mouse.has = true;
+    }
+    if (e.target.closest(BLOCK)) { downPt = null; return; }
+    downPt = { x: e.clientX, y: e.clientY, t: performance.now(), type: e.pointerType, shift: e.shiftKey };
+    // souris : goutte immédiate ; tactile : seulement sur un vrai tap (voir pointerup)
+    if (e.pointerType === 'mouse') { addDrop(downPt); downPt = null; }
   });
+  window.addEventListener('pointerup', e => {
+    if (!downPt) return;
+    const moved = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+    if (moved < 10 && performance.now() - downPt.t < 400) addDrop(downPt);
+    downPt = null;
+  });
+  window.addEventListener('pointercancel', () => {
+    downPt = null;
+    if (coarse) { mouse.vx = mouse.vy = 0; mouse.tx = mouse.ty = -10; mouse.x = mouse.y = -10; mouse.has = false; }
+  });
+  function addDrop(p) {
+    dropFlip++;
+    drop(p.x / refH, 1 - p.y / refH, p.shift ? 'ink' : (dropFlip % 2 ? 'cream' : 'red'));
+  }
 
   let scrollVel = 0, lastScroll = window.scrollY, lastScrollT = performance.now();
   window.addEventListener('scroll', () => {
     const now = performance.now();
-    const dt = Math.max(8, now - lastScrollT) / 1000;
-    scrollVel += ((window.scrollY - lastScroll) / dt / window.innerHeight - scrollVel) * 0.3;
+    const dt = Math.max(16, now - lastScrollT) / 1000;
+    const dy = window.scrollY - lastScroll;
     lastScroll = window.scrollY; lastScrollT = now;
+    if (dt > 0.25) return;   // reprise après une pause : pas de pic artificiel
+    scrollVel += (dy / dt / refH - scrollVel) * (coarse ? 0.15 : 0.3);
   }, { passive: true });
 
   let stirBoost = 0, chaosMode = false;
@@ -421,10 +448,16 @@
   }
 
   /* ---------- redimensionnement ---------- */
-  let dispW = 0, dispH = 0;
+  let dispW = 0, dispH = 0, lastW = 0, lastH = 0;
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = window.innerWidth, h = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5);
+    // taille réelle du canevas (100lvh) : stable quand la barre d'adresse bouge
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    // sur mobile, une simple variation de hauteur (barre d'adresse, clavier)
+    // ne doit ni étirer ni réinitialiser le liquide
+    if (targets.length && w === lastW && Math.abs(h - lastH) < 160 && coarse) return;
+    lastW = w; lastH = h; refH = h;
     dispW = Math.max(1, Math.floor(w * dpr));
     dispH = Math.max(1, Math.floor(h * dpr));
     canvas.width = dispW; canvas.height = dispH;
@@ -479,7 +512,7 @@
     gl.uniform4fv(u.uDrop, dropArr);
     gl.uniform3fv(u.uDropVal, dropValArr);
     gl.uniform1f(u.uMorph, morph);
-    gl.uniform1f(u.uViewH, window.innerHeight);
+    gl.uniform1f(u.uViewH, refH);
     const sv = Math.max(-2.5, Math.min(2.5, scrollVel));
     gl.uniform2f(u.uDrift, -0.03 * (chaosMode ? 4 : 1), 0.004 + sv * 0.35);
     gl.uniform3f(u.uMouse, mouse.x, mouse.y, 0.085);
@@ -523,19 +556,23 @@
     gl.uniform3fv(u.uC3, palCur[2]);
     gl.uniform3fv(u.uC4, palCur[3]);
     gl.uniform1f(u.uTime, time);
-    gl.uniform1f(u.uVein, veinCur * Math.min(window.devicePixelRatio || 1, 1.5));
+    gl.uniform1f(u.uVein, veinCur * (dispH / refH));
     gl.uniform2f(u.uGNorm, ctl.gMean, ctl.gGain);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
-  let last = performance.now(), running = true, frameN = 0;
+  let last = performance.now(), running = true, frameN = 0, smoothDt = 1 / 60;
   const MORPH_DUR = 1.8;
   let morph = document.documentElement.classList.contains('a11y') ? 1 : 0;
   if (morph) { canvas.style.transition = 'none'; canvas.style.opacity = '0'; requestAnimationFrame(() => { canvas.style.transition = ''; }); }
   function frame(now) {
     if (!running) return;
-    let dt = Math.min(0.05, (now - last) / 1000);
+    const rawDt = (now - last) / 1000;
     last = now;
+    // longue pause (scroll inertiel, onglet, GC) : on ne rattrape pas d'un coup
+    // pas de temps lissé : vitesse constante même si le mobile saute des images
+    smoothDt += (Math.min(0.05, rawDt > 0.25 ? smoothDt : rawDt) - smoothDt) * 0.15;
+    let dt = smoothDt;
     // mode lisible : le liquide coule jusqu'à l'ondulation (1,8 s), puis le canevas
     // laisse la place au fond CSS identique et la simulation se met en pause
     const wantA11y = document.documentElement.classList.contains('a11y');
@@ -549,11 +586,15 @@
     if (wantA11y && palT >= 1 && palTo.some((c, i) => c.join() !== hex(DEFAULT[i]).join())) setPalette(DEFAULT);
     time += dt;
 
-    mouse.x += (mouse.tx - mouse.x) * 0.5;
-    mouse.y += (mouse.ty - mouse.y) * 0.5;
-    mouse.vx *= 0.9; mouse.vy *= 0.9;
-    scrollVel *= 0.9;
-    stirBoost *= 0.97;
+    // amortissements indépendants de la fréquence d'affichage (60/90/120 Hz)
+    const f60 = realDt > 0.25 ? 1 : Math.min(3, realDt * 60);
+    const lerp = 1 - Math.pow(0.5, f60);
+    mouse.x += (mouse.tx - mouse.x) * lerp;
+    mouse.y += (mouse.ty - mouse.y) * lerp;
+    const d9 = Math.pow(0.9, f60);
+    mouse.vx *= d9; mouse.vy *= d9;
+    scrollVel *= d9;
+    stirBoost *= Math.pow(0.97, f60);
 
     if (palT < 1) {
       palT = Math.min(1, palT + dt / 1.1);

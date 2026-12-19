@@ -55,8 +55,12 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 /* ---------- Fond ---------- */
 #liquid {
   position: fixed; inset: 0;
-  width: 100vw; height: 100vh;
+  width: 100%; height: 100vh;
+  /* hauteur « grande » : ne bouge pas quand la barre d'adresse mobile apparaît/disparaît */
+  height: 100lvh;
+  bottom: auto;
   z-index: -2;
+  touch-action: auto;
   display: block;
 }
 .no-webgl body, html.no-webgl body {
