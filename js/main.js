@@ -10,6 +10,30 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------------
+     Mode lisible : bouton de l'en-tête, choix gardé d'une visite à l'autre
+     ------------------------------------------------------------------ */
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('a11y-toggle');
+    if (!btn) return;
+    const live = document.createElement('p');
+    live.className = 'sr-only'; live.setAttribute('aria-live', 'polite');
+    document.body.appendChild(live);
+    const sync = () => {
+      const on = root.classList.contains('a11y');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? 'Revenir au mode animé' : 'Mode lisible';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const on = root.classList.toggle('a11y');
+      try { localStorage.setItem('a11y', on ? '1' : '0'); } catch (e) {}
+      sync();
+      live.textContent = on ? 'Mode lisible activé : site figé, animations coupées.' : 'Mode lisible désactivé.';
+    });
+  })();
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const L = window.Liquid || { setPalette() {}, stir() {}, chaos() {}, onPalette() {} };
   const IMG = 'assets/img/';

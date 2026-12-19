@@ -95,7 +95,18 @@
     uniform float uSharp;
     uniform vec4  uDrop[3];
     uniform vec3  uDropVal[3];
+    uniform float uMorph;
+    uniform float uViewH;
     ${NOISE}
+    // ondulation du mode lisible (même dessin que le fond CSS : tuile de 240 px)
+    // r < 0,5 = rouge, r > 0,5 = crème ; b > 0,5 = encre
+    vec3 waveTarget(vec2 uv){
+      float t = mod((1.0 - uv.y) * uViewH, 240.0);
+      float w = -20.0 * sin(6.2831853 * uv.x);
+      float red = step(70.0 + w, t) * (1.0 - step(150.0 + w, t));
+      float ink = step(150.0 + w, t) * (1.0 - step(164.0 + w, t));
+      return vec3(1.0 - red, 0.5, ink);
+    }
     float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime) * 43758.5453); }
     vec3 field(vec2 p){
       vec2 q = p * uScale;
@@ -127,6 +138,13 @@
       vel += uMouseVel * mf;
       vel += 1.6 * vec2(-dm.y, dm.x) * mf * length(uMouseVel);
 
+      // transition vers le mode lisible : les tourbillons s'apaisent,
+      // la matière glisse vers les bandes de l'ondulation
+      vel *= 1.0 - 0.85 * uMorph;
+      vec3 tg = waveTarget(uv);
+      float tUp = waveTarget(uv + vec2(0.0, 6.0 / uViewH)).r, tDn = waveTarget(uv - vec2(0.0, 6.0 / uViewH)).r;
+      vel.y += uMorph * (1.0 - uMorph) * 0.9 * (tUp - tDn);
+
       vec2 prev = p - vel * uDt;
       vec4 s = texture2D(uState, fract(vec2(prev.x / uAspect, prev.y)));
       vec3 o = mix(s.rgb, field(p), uInject);
@@ -141,6 +159,8 @@
           o = mix(o, uDropVal[i], m * step(0.0, uDropVal[i]));
         }
       }
+
+      o = mix(o, tg, clamp(uMorph * uMorph * uDt * 6.0, 0.0, 1.0));
 
       // re-contraste : garde des frontières franches (peintures non miscibles)
       float k = 1.0 + uSharp * uDt;
@@ -458,6 +478,8 @@
     });
     gl.uniform4fv(u.uDrop, dropArr);
     gl.uniform3fv(u.uDropVal, dropValArr);
+    gl.uniform1f(u.uMorph, morph);
+    gl.uniform1f(u.uViewH, window.innerHeight);
     const sv = Math.max(-2.5, Math.min(2.5, scrollVel));
     gl.uniform2f(u.uDrift, -0.03 * (chaosMode ? 4 : 1), 0.004 + sv * 0.35);
     gl.uniform3f(u.uMouse, mouse.x, mouse.y, 0.085);
@@ -507,11 +529,24 @@
   }
 
   let last = performance.now(), running = true, frameN = 0;
+  const MORPH_DUR = 1.8;
+  let morph = document.documentElement.classList.contains('a11y') ? 1 : 0;
+  if (morph) { canvas.style.transition = 'none'; canvas.style.opacity = '0'; requestAnimationFrame(() => { canvas.style.transition = ''; }); }
   function frame(now) {
     if (!running) return;
     let dt = Math.min(0.05, (now - last) / 1000);
     last = now;
+    // mode lisible : le liquide coule jusqu'à l'ondulation (1,8 s), puis le canevas
+    // laisse la place au fond CSS identique et la simulation se met en pause
+    const wantA11y = document.documentElement.classList.contains('a11y');
+    const realDt = dt;
+    morph = Math.max(0, Math.min(1, morph + (wantA11y ? 1 : -1) * realDt / MORPH_DUR));
+    if (wantA11y && morph >= 1) {
+      if (canvas.style.opacity !== '0') canvas.style.opacity = '0';
+      if (getComputedStyle(canvas).opacity === '0') { requestAnimationFrame(frame); return; }
+    } else if (canvas.style.opacity === '0') canvas.style.opacity = '';
     if (reduceMotion) dt *= 0.15;
+    if (wantA11y && palT >= 1 && palTo.some((c, i) => c.join() !== hex(DEFAULT[i]).join())) setPalette(DEFAULT);
     time += dt;
 
     mouse.x += (mouse.tx - mouse.x) * 0.5;
