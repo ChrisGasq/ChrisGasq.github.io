@@ -251,6 +251,9 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 .ink-soft { background: rgba(255, 246, 243, .94); color: var(--ink); padding: .22em .45em; line-height: 2.05; }
 .ink-soft code { font-family: var(--f-mono); font-size: .9em; background: var(--ink); color: var(--cream); padding: .05em .35em; border-radius: 4px; }
 .kicker { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; margin: 0 0 .5em; font-weight: 700; }
+/* sous-titre « catégorie : précision » placé sous le titre, pas au-dessus */
+h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
+.master .ms-title + .kicker { margin-top: .7em; }
 
 /* lettres découpées */
 [data-split] .word { display: inline-block; white-space: nowrap; }
@@ -507,6 +510,7 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 }
 .dq-title { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .dq-title > div { min-width: 0; }
+.dq-title h3 + .kicker { margin: .55em 0 0; }
 .dq-icon { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 0 2px #2d4fb3, 0 0 30px rgba(76, 201, 240, .45); object-fit: cover; }
 .dq .kicker { color: #74d4ff; }
 .dq h3 { font-size: clamp(2.2rem, 3vw, 3.2rem); color: #fff; }
@@ -708,7 +712,7 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 }
 .ds-brand { display: flex; align-items: center; gap: 12px; flex: none; }
 .ds-brand img { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--mgold-soft); }
-.ds-kicker { margin: 0 0 2px; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mgold); }
+.ds-kicker { margin: 4px 0 0; font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mgold); }
 .ds-title { margin: 0; font-family: var(--f-fantasy); font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 2.2rem); letter-spacing: .05em; line-height: 1; color: #fff3d6; }
 .ds-tabs { display: flex; gap: 4px; margin: 0 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .ds-tabs::-webkit-scrollbar { display: none; }
@@ -983,12 +987,14 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 .presse-pages { position: relative; height: 380px; cursor: pointer; }
 .page { position: absolute; margin: 0; top: 50%; left: 50%; border: 2px solid var(--ink); background: #fff; box-shadow: 8px 8px 0 rgba(11, 2, 3, .85); transition: transform .7s var(--ease); }
 .page img { width: 100%; height: 100%; object-fit: cover; }
-.pg1 { width: 46%; aspect-ratio: .738; transform: translate(-105%, -50%) rotate(-7deg); z-index: 2; }
-.pg2 { width: 62%; aspect-ratio: 1.425; transform: translate(-30%, -78%) rotate(4deg); z-index: 1; }
-.pg3 { width: 58%; aspect-ratio: 1.576; transform: translate(-22%, -6%) rotate(-2deg); z-index: 3; }
-.presse-pages:hover .pg1 { transform: translate(-118%, -54%) rotate(-11deg); }
-.presse-pages:hover .pg2 { transform: translate(-24%, -88%) rotate(7deg); }
-.presse-pages:hover .pg3 { transform: translate(-14%, 2%) rotate(-4deg); }
+.pg1 { width: 42%; aspect-ratio: .738; transform: translate(-105%, -50%) rotate(-7deg); z-index: 2; }
+.pg2 { width: 56%; aspect-ratio: 1.425; transform: translate(-36%, -78%) rotate(4deg); z-index: 1; }
+.pg3 { width: 52%; aspect-ratio: 1.576; transform: translate(-30%, -6%) rotate(-2deg); z-index: 3; }
+.presse-pages:hover .pg1 { transform: translate(-114%, -54%) rotate(-11deg); }
+.presse-pages:hover .pg2 { transform: translate(-32%, -88%) rotate(7deg); }
+.presse-pages:hover .pg3 { transform: translate(-24%, 2%) rotate(-4deg); }
+/* le texte reste au-dessus des pages, même au survol */
+.presse-text { position: relative; z-index: 4; }
 .presse .kicker { color: var(--red); }
 .presse h3 { font-size: clamp(2rem, 3.8vw, 3.2rem); margin-bottom: .35em; }
 .presse blockquote { margin: 0 0 .7em; font-family: var(--f-serif); font-style: normal; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; padding-left: 18px; border-left: 4px solid var(--red); }
@@ -1049,7 +1055,40 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 .interests { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--shadow-sm); padding: 14px 18px; }
 .interests .kicker { margin: 0; color: var(--red); }
 .interests ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.interests li { font-weight: 600; font-size: .92rem; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; }
+.interests li {
+  --lq: var(--red);
+  position: relative; overflow: hidden; isolation: isolate;
+  font-weight: 600; font-size: .92rem; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--paper);
+}
+/* liquide qui tangue comme un bateau : la surface penche de gauche à droite, les vagues défilent */
+.interests li::before {
+  content: ''; position: absolute; z-index: -1;
+  left: -30%; right: -30%; top: 48%; height: 200%;
+  background: var(--lq);
+  -webkit-mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q10 0 20 4T40 4V8H0Z'/%3E%3C/svg%3E") 0 0 / 40px 8px repeat-x,
+    linear-gradient(#000, #000) 0 7px / 100% calc(100% - 7px) no-repeat;
+          mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q10 0 20 4T40 4V8H0Z'/%3E%3C/svg%3E") 0 0 / 40px 8px repeat-x,
+    linear-gradient(#000, #000) 0 7px / 100% calc(100% - 7px) no-repeat;
+  transform-origin: 50% 0;
+  animation: lqTangue 3.2s ease-in-out infinite, lqWave 1.6s linear infinite;
+  animation-delay: var(--d, 0s), 0s;
+  pointer-events: none;
+}
+.interests li.lq-red   { --lq: var(--red); }
+.interests li.lq-teal  { --lq: var(--teal); }
+.interests li.lq-gold  { --lq: var(--gold); }
+.interests li.lq-lilac { --lq: #c9a2ff; }
+.interests li.lq-rose  { --lq: #ff7a7a; }
+@keyframes lqTangue {
+  0%, 100% { transform: rotate(-7deg) translateY(1px); }
+  50%      { transform: rotate(7deg) translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interests li::before { animation: none; transform: none; }
+}
 
 /* ---------- Contact ---------- */
 .contact { position: relative; padding: clamp(90px, 14vh, 160px) 0 0; }

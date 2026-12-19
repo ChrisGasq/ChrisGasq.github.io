@@ -531,18 +531,18 @@
      ------------------------------------------------------------------ */
   const GROUPS = {
     vec: D.vectoriel.map(v => ({ type: 'vec', v })),
-    atelier: D.atelier.map(a => ({ src: `${IMG}art/${a.src}.jpg`, ratio: a.ratio, kicker: 'Atelier · fait main', title: a.title, text: a.tech })),
+    atelier: D.atelier.map(a => ({ src: `${IMG}art/${a.src}.jpg`, ratio: a.ratio, kicker: 'Atelier : fait main', title: a.title, text: a.tech })),
     dq: [
       ['acceuil', 'Accueil', 'La liste des quêtes du jour, avec tri et filtres.'],
       ['nouvelle-mission', 'Nouvelle mission', 'Intitulé, date, heure, note et catégorie.'],
       ['themes', 'Thèmes', 'Huit ambiances : Héros, Nature, Démon, Pirate, Steampunk, Samouraï, Ancien, Cyberpunk.'],
       ['profil', 'Profil', 'Titre actuel, quêtes accomplies, séries, EXP totale et niveau.'],
       ['999', 'Admin LVL 999', 'Le compte administrateur, titre « Légende absolue », thème doré.']
-    ].map(([s, t, x]) => ({ src: `${IMG}dailyquest/${s}.jpg`, ratio: 1080 / 2340, kicker: 'DailyQuest · écran', title: t, text: x })),
-    live: [1, 2].map(n => ({ src: `${IMG}photos/granel-${n}.jpg`, ratio: 0.75, kicker: 'Photo · concert', title: 'Granel', text: 'Sur scène : lumière, fumée, mouvement.' })),
-    fig: [{ src: `${IMG}photos/soldat-76-rouge.jpg`, ratio: 0.667, kicker: 'Photo · figurine', title: 'Soldat 76', text: 'Une figurine, une seule source de lumière rouge.' }],
-    press: [1, 2, 3].map(n => ({ src: `${IMG}articles/mon-premier-${n}.jpg`, ratio: [0.738, 1.425, 1.576][n - 1], kicker: 'Presse · mon premier article', title: 'La prépa de la Maison des arts', text: 'Reportage sur la classe préparatoire Solange-Baudoux (Évreux), où je suis interviewé pendant un atelier de gouache.' })),
-    studio: D.scandal.map(s => ({ src: `${IMG}photos/${s.src}.jpg`, ratio: s.src === 'demo' ? 1 : 0.667, kicker: 'Photo · studio', title: s.src === 'demo' ? 'Making-of' : 'Scandal — ' + s.label, text: s.src === 'demo' ? "L'installation : boîte à lumière, fond, appareil." : 'Packshot produit, lumière contrôlée.', pal: s.pal }))
+    ].map(([s, t, x]) => ({ src: `${IMG}dailyquest/${s}.jpg`, ratio: 1080 / 2340, kicker: 'DailyQuest : écran', title: t, text: x })),
+    live: [1, 2].map(n => ({ src: `${IMG}photos/granel-${n}.jpg`, ratio: 0.75, kicker: 'Photo : concert', title: 'Granel', text: 'Sur scène : lumière, fumée, mouvement.' })),
+    fig: [{ src: `${IMG}photos/soldat-76-rouge.jpg`, ratio: 0.667, kicker: 'Photo : figurine', title: 'Soldat 76', text: 'Une figurine, une seule source de lumière rouge.' }],
+    press: [1, 2, 3].map(n => ({ src: `${IMG}articles/mon-premier-${n}.jpg`, ratio: [0.738, 1.425, 1.576][n - 1], kicker: 'Presse : mon premier article', title: 'La prépa de la Maison des arts', text: 'Reportage sur la classe préparatoire Solange-Baudoux (Évreux), où je suis interviewé pendant un atelier de gouache.' })),
+    studio: D.scandal.map(s => ({ src: `${IMG}photos/${s.src}.jpg`, ratio: s.src === 'demo' ? 1 : 0.667, kicker: 'Photo : studio', title: s.src === 'demo' ? 'Making-of' : 'Scandal — ' + s.label, text: s.src === 'demo' ? "L'installation : boîte à lumière, fond, appareil." : 'Packshot produit, lumière contrôlée.', pal: s.pal }))
   };
   // ouverture depuis les éléments marqués data-group
   $$('[data-group]').forEach(el => {
@@ -634,7 +634,7 @@
     });
     setOverride(v);
 
-    lbKicker.textContent = `Vectoriel · ${v.sub}`;
+    lbKicker.textContent = `Vectoriel : ${v.sub}`;
     lbTitle.textContent = v.title;
     const max = Math.max(...v.layers.map(l => l[1]));
     const rows = v.layers.map(([h, p], k) =>
@@ -755,7 +755,7 @@
     // Contact : le titre d'un bloc (ses lignes, très serrées, se chevaucheraient)
     layer('.contact-title', 0.08);
     // Images dans leur cadre
-    windowed('.vcard img', 0.12, 1.16);
+    windowed('.vcard img', 0.16, 1.2);
     windowed('.live-pair img', 0.1, 1.14);
     windowed('.figurine img', 0.12, 1.16);
     windowed('.ms-art img', 0.08, 1.12);

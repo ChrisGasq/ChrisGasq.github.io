@@ -301,13 +301,13 @@
   const BOARD_COUNTS = [...new Set(BOARD_LIST.map(b => b.n))];
   S.groups['master-plateaux'] = BOARD_LIST.map(b => ({
     src: `${IMG}${b.slug}.webp`, ratio: b.slug.startsWith('carte') ? 1448 / 1086 : 2000 / 1397,
-    kicker: 'Master · ' + (b.mode === 'boss' ? 'Tous contre un' : 'Arène'),
+    kicker: 'Master : ' + (b.mode === 'boss' ? 'Tous contre un' : 'Arène'),
     title: b.n ? `${b.n} héros` : 'Plateau vide',
     text: boardCaption(b)
   }));
   S.groups['master-jeu'] = [
-    { src: `${IMG}key-art.webp`, ratio: 1672 / 941, kicker: 'Master · affiche', title: 'Ulgor', text: 'L’affiche du jeu : Ulgor, le boss, au milieu des marbrures.' },
-    { src: `${IMG}menu.webp`, ratio: 1672 / 940, kicker: 'Master · version numérique', title: 'Le menu', text: 'Prototype de playtest v0.1.0 : modes, personnages, règles, options et les trois dés.' }
+    { src: `${IMG}key-art.webp`, ratio: 1672 / 941, kicker: 'Master : affiche', title: 'Ulgor', text: 'L’affiche du jeu : Ulgor, le boss, au milieu des marbrures.' },
+    { src: `${IMG}menu.webp`, ratio: 1672 / 940, kicker: 'Master : version numérique', title: 'Le menu', text: 'Prototype de playtest v0.1.0 : modes, personnages, règles, options et les trois dés.' }
   ];
 
   function boardCaption(b) {
