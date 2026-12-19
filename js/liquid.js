@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LIQUID — fond marbré animé (WebGL)
+   LIQUID - fond marbré animé (WebGL)
    Inspiré de « Nekokoi rouge » : aplats rouge / crème, veines et flaques d'encre.
 
    Modèle « peintures non miscibles » :
@@ -9,7 +9,7 @@
    - B : flaques d'encre, re-contrastées autour de leur propre pivot.
    Le tout est advecté par des tourbillons anti-horaires aléatoires (la
    « rotation vers la gauche »), une dérive vers la gauche, un léger
-   cisaillement et la souris — comme l'outil Fluidité > Tourbillon de
+   cisaillement et la souris - comme l'outil Fluidité > Tourbillon de
    Photoshop appliqué en continu. Des gouttes tombent au hasard (et au clic)
    puis se font enrouler. Une mini-passe de mesure 32×32 régule l'équilibre.
    ========================================================================== */

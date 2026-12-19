@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAIN — interactions du portfolio
+   MAIN - interactions du portfolio
    ========================================================================== */
 (function () {
   'use strict';
@@ -297,11 +297,11 @@
     fig.className = 'vcard' + (v.wide ? ' wide' : '');
     fig.tabIndex = 0;
     fig.setAttribute('role', 'button');
-    fig.setAttribute('aria-label', `${v.title} — ouvrir et décompiler`);
+    fig.setAttribute('aria-label', `${v.title} - ouvrir et décompiler`);
     fig.dataset.cursor = 'décompiler';
     const sw = v.layers.map(([h, p]) => `<i style="flex:${Math.max(p, 2)};background:${h}"></i>`).join('');
     fig.innerHTML = `
-      <img src="${IMG}vectoriel/${v.slug}-sm.jpg" alt="${v.title} — ${v.sub}" loading="lazy" width="${v.w}" height="${v.h}" />
+      <img src="${IMG}vectoriel/${v.slug}-sm.jpg" alt="${v.title} - ${v.sub}" loading="lazy" width="${v.w}" height="${v.h}" />
       <figcaption class="vc-cap"><h3>${v.title}</h3><p>${v.sub}</p><div class="vc-sw">${sw}</div></figcaption>`;
     vgrid.appendChild(fig);
 
@@ -323,7 +323,7 @@
   });
 
   /* ------------------------------------------------------------------
-     Atelier — défilement horizontal épinglé
+     Atelier - défilement horizontal épinglé
      ------------------------------------------------------------------ */
   const atelier = $('#atelier');
   const track = $('#atelier-track');
@@ -335,7 +335,7 @@
     fig.dataset.cursor = 'voir';
     fig.tabIndex = 0;
     fig.setAttribute('role', 'button');
-    fig.setAttribute('aria-label', `${a.title} — ${a.tech}`);
+    fig.setAttribute('aria-label', `${a.title} - ${a.tech}`);
     fig.innerHTML = `
       <div class="pic"><img src="${IMG}art/${a.src}-sm.jpg" alt="${a.title}, ${a.tech.toLowerCase()}" loading="lazy" />
       ${a.alt ? `<img class="alt" src="${IMG}art/${a.alt}-sm.jpg" alt="" loading="lazy" />` : ''}</div>
@@ -364,7 +364,7 @@
   setTimeout(layoutAtelier, 300);
 
   /* ------------------------------------------------------------------
-     Studio photo (Scandal) — transition « liquéfiée »
+     Studio photo (Scandal) - transition « liquéfiée »
      ------------------------------------------------------------------ */
   const studioImg = $('#studio-img');
   const studioSwitch = $('.studio-switch');
@@ -460,7 +460,7 @@
     if (reduceMotion) { studioImg.src = `${IMG}photos/${s.src}-sm.jpg`; return; }
     liquifyBurst(studioImg, dispImg, 120, 900);
     studioImg.animate([{ opacity: 1 }, { opacity: 0.15 }, { opacity: 1 }], { duration: 900, easing: 'ease-in-out' });
-    setTimeout(() => { studioImg.src = `${IMG}photos/${s.src}-sm.jpg`; studioImg.alt = s.src === 'demo' ? "Making-of : l'installation lumière et l'appareil photo" : `Packshot du parfum Scandal — ${s.label}`; }, 430);
+    setTimeout(() => { studioImg.src = `${IMG}photos/${s.src}-sm.jpg`; studioImg.alt = s.src === 'demo' ? "Making-of : l'installation lumière et l'appareil photo" : `Packshot du parfum Scandal - ${s.label}`; }, 430);
     L.stir(1);
   }
   $('.studio-stage').addEventListener('click', e => openLightbox('studio', studioIdx, e));
@@ -500,7 +500,7 @@
         `</span>`
       : '<b>+</b>';
     b.innerHTML = `${ico}<small>${name}</small>`;
-    b.setAttribute('aria-label', `${name} — ${cat}`);
+    b.setAttribute('aria-label', `${name} - ${cat}`);
     const show = () => {
       $$('.slot', inv).forEach(s => s.classList.remove('sel'));
       b.classList.add('sel');
@@ -542,7 +542,7 @@
     live: [1, 2].map(n => ({ src: `${IMG}photos/granel-${n}.jpg`, ratio: 0.75, kicker: 'Photo : concert', title: 'Granel', text: 'Sur scène : lumière, fumée, mouvement.' })),
     fig: [{ src: `${IMG}photos/soldat-76-rouge.jpg`, ratio: 0.667, kicker: 'Photo : figurine', title: 'Soldat 76', text: 'Une figurine, une seule source de lumière rouge.' }],
     press: [1, 2, 3].map(n => ({ src: `${IMG}articles/mon-premier-${n}.jpg`, ratio: [0.738, 1.425, 1.576][n - 1], kicker: 'Presse : mon premier article', title: 'La prépa de la Maison des arts', text: 'Reportage sur la classe préparatoire Solange-Baudoux (Évreux), où je suis interviewé pendant un atelier de gouache.' })),
-    studio: D.scandal.map(s => ({ src: `${IMG}photos/${s.src}.jpg`, ratio: s.src === 'demo' ? 1 : 0.667, kicker: 'Photo : studio', title: s.src === 'demo' ? 'Making-of' : 'Scandal — ' + s.label, text: s.src === 'demo' ? "L'installation : boîte à lumière, fond, appareil." : 'Packshot produit, lumière contrôlée.', pal: s.pal }))
+    studio: D.scandal.map(s => ({ src: `${IMG}photos/${s.src}.jpg`, ratio: s.src === 'demo' ? 1 : 0.667, kicker: 'Photo : studio', title: s.src === 'demo' ? 'Making-of' : 'Scandal - ' + s.label, text: s.src === 'demo' ? "L'installation : boîte à lumière, fond, appareil." : 'Packshot produit, lumière contrôlée.', pal: s.pal }))
   };
   // ouverture depuis les éléments marqués data-group
   $$('[data-group]').forEach(el => {
@@ -613,7 +613,7 @@
     stack.appendChild(img);
     lbKicker.textContent = item.kicker;
     lbTitle.textContent = item.title;
-    lbExtra.innerHTML = `<p>${item.text}</p><p class="lb-meta">${String(lb.idx + 1).padStart(2, '0')} / ${String(GROUPS[lb.group].length).padStart(2, '0')} · ← → pour naviguer · Échap pour fermer</p>`;
+    lbExtra.innerHTML = `<p>${item.text}</p><p class="lb-meta">${String(lb.idx + 1).padStart(2, '0')} / ${String(GROUPS[lb.group].length).padStart(2, '0')} - ← → pour naviguer - Échap pour fermer</p>`;
     setOverride(item.pal ? { pal: item.pal } : null);
   }
 
@@ -621,7 +621,7 @@
     fitStack(v.w / v.h);
     const base = new Image();
     base.className = 'base';
-    base.alt = `${v.title} — ${v.sub}`;
+    base.alt = `${v.title} - ${v.sub}`;
     base.src = `${IMG}vectoriel/${v.slug}.jpg`;
     stack.appendChild(base);
     const n = v.layers.length;
@@ -649,7 +649,7 @@
       </div>
       <div class="lb-actions">
         <button class="btn btn-ink" id="lb-explode" type="button">Recomposer</button>
-        <span class="lb-meta">← → naviguer · D décompiler · Échap fermer</span>
+        <span class="lb-meta">← → naviguer - D décompiler - Échap fermer</span>
       </div>`;
     const btn = $('#lb-explode');
     btn.addEventListener('click', () => explode(!lb.exploded));
@@ -830,7 +830,7 @@
     }
   });
 
-  console.log('%c CG %c Christopher Gasq — dev full stack & artiste ', 'background:#f20202;color:#fee7e7;font:800 14px sans-serif;padding:4px 6px', 'background:#0b0203;color:#fee7e7;font:500 12px monospace;padding:5px 8px');
+  console.log('%c CG %c Christopher Gasq - dev full stack & artiste ', 'background:#f20202;color:#fee7e7;font:800 14px sans-serif;padding:4px 6px', 'background:#0b0203;color:#fee7e7;font:500 12px monospace;padding:5px 8px');
   console.log('%cCode fait main : HTML/CSS/JS natif + simulation de fluide WebGL. Indice : ↑↑↓↓←→←→ B A', 'color:#8f0a0c;font:12px monospace');
 
   // outils partagés avec js/master.js (dossier du jeu Master)

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DATA — contenus du portfolio
+   DATA - contenus du portfolio
    Les palettes « layers » ont été extraites des fichiers originaux du dossier
    Vectoriel (k-means sur les pixels), chaque couleur exportée en calque PNG
    dans assets/img/vectoriel/layers/<slug>-<n>.png (ordre : clair -> foncé,
@@ -24,7 +24,7 @@ window.PORTFOLIO = {
   },
 
   /* ------------------------------------------------------------------
-     MASTER — jeu de société (dossier plein écran, js/master.js)
+     MASTER - jeu de société (dossier plein écran, js/master.js)
      Images : assets/img/master/<slug>.webp (+ -sm.jpg)
      Musiques : assets/audio/master/*.m4a (lecture aléatoire)
      Le détail des règles n'est volontairement pas publié : seuls les dés
@@ -85,40 +85,40 @@ window.PORTFOLIO = {
     { slug: 'nekokoi-rouge', title: 'Nekokoi rouge', sub: 'Marbrure & encre', w: 1000, h: 698, wide: true,
       pal: ['#f60102', '#fde7e6', '#050204', '#6a1c20'],
       layers: [['#fde7e6', 40], ['#b4898a', 2.3], ['#f60102', 43.7], ['#6a1c20', 2.4], ['#050204', 11.6]] },
-    { slug: 'cloud', title: 'Cloud', sub: 'Fan art · Final Fantasy VII', w: 707, h: 1000,
+    { slug: 'cloud', title: 'Cloud', sub: 'Fan art - Final Fantasy VII', w: 707, h: 1000,
       pal: ['#0ae0ea', '#e7edf4', '#000505', '#d72764'],
       layers: [['#e7edf4', 3.9], ['#0ae0ea', 29.6], ['#d72764', 5.6], ['#084253', 12.2], ['#000505', 48.7]] },
-    { slug: 'sephiroth', title: 'Sephiroth', sub: 'Fan art · Final Fantasy VII', w: 707, h: 1000,
+    { slug: 'sephiroth', title: 'Sephiroth', sub: 'Fan art - Final Fantasy VII', w: 707, h: 1000,
       pal: ['#fe9b02', '#fefd16', '#000000', '#822103'],
       layers: [['#fefea2', 7.2], ['#fefd16', 8.5], ['#fe9b02', 20.7], ['#822103', 11.6], ['#000000', 52]] },
-    { slug: 'god-of-war', title: 'God of War', sub: 'Fan art · God of War', w: 707, h: 1000,
+    { slug: 'god-of-war', title: 'God of War', sub: 'Fan art - God of War', w: 707, h: 1000,
       pal: ['#6c789a', '#eeeff6', '#121217', '#fb0500'],
       layers: [['#eeeff6', 25.7], ['#6c789a', 11.6], ['#fb0500', 5.7], ['#1b2c4c', 9.6], ['#121217', 47.5]] },
-    { slug: 'zelda-tp', title: 'Twilight Princess', sub: 'Fan art · Zelda', w: 707, h: 1000,
+    { slug: 'zelda-tp', title: 'Twilight Princess', sub: 'Fan art - Zelda', w: 707, h: 1000,
       pal: ['#318f32', '#b9cf9a', '#000000', '#114122'],
       layers: [['#eb9e22', 0.3], ['#79926e', 15.5], ['#318f32', 13.1], ['#516332', 20.4], ['#114122', 17.4], ['#000000', 33.3]] },
-    { slug: 'carnet-de-l-apothicaire', title: "Carnets de l'apothicaire", sub: 'Fan art · anime', w: 707, h: 1000,
+    { slug: 'carnet-de-l-apothicaire', title: "Carnets de l'apothicaire", sub: 'Fan art - anime', w: 707, h: 1000,
       pal: ['#363066', '#c68db5', '#121217', '#a4183e'],
       layers: [['#c68db5', 11.8], ['#af7864', 8.7], ['#63639f', 13.2], ['#a4183e', 18], ['#363066', 28.5], ['#121217', 19.8]] },
-    { slug: 'vinland-saga', title: 'Vinland Saga', sub: 'Fan art · manga', w: 707, h: 1000,
+    { slug: 'vinland-saga', title: 'Vinland Saga', sub: 'Fan art - manga', w: 707, h: 1000,
       pal: ['#d60004', '#e2d298', '#010000', '#760609'],
       layers: [['#e2d298', 1.7], ['#a08959', 1.2], ['#d60004', 14.5], ['#760609', 49.1], ['#010000', 33.5]] },
-    { slug: 'stanger-things', title: 'Stranger Things', sub: 'Fan art · série', w: 707, h: 1000,
+    { slug: 'stanger-things', title: 'Stranger Things', sub: 'Fan art - série', w: 707, h: 1000,
       pal: ['#e20407', '#f0b4b4', '#070101', '#9f3141'],
       layers: [['#db8c8c', 2.7], ['#f93645', 8.1], ['#9f3141', 20.6], ['#e20407', 14.9], ['#070101', 53.6]] },
-    { slug: 'undertale', title: 'Undertale', sub: 'Fan art · jeu vidéo', w: 707, h: 1000,
+    { slug: 'undertale', title: 'Undertale', sub: 'Fan art - jeu vidéo', w: 707, h: 1000,
       pal: ['#462479', '#9091d5', '#060617', '#1b1253'],
       layers: [['#f4f4fa', 1.2], ['#9091d5', 6.3], ['#462479', 18.7], ['#1b1253', 14.7], ['#060617', 59]] },
-    { slug: 'guts-1', title: 'Guts I', sub: 'Fan art · Berserk', w: 1000, h: 707, wide: true,
+    { slug: 'guts-1', title: 'Guts I', sub: 'Fan art - Berserk', w: 1000, h: 707, wide: true,
       pal: ['#6e6d6d', '#cfcfcf', '#070606', '#a10000'],
       layers: [['#bdbdbd', 15.8], ['#6e6d6d', 17.9], ['#383737', 26.6], ['#070606', 39.7]] },
-    { slug: 'trunks', title: 'Trunks', sub: 'Fan art · Dragon Ball', w: 707, h: 1000,
+    { slug: 'trunks', title: 'Trunks', sub: 'Fan art - Dragon Ball', w: 707, h: 1000,
       pal: ['#8471a0', '#f6f3e8', '#080709', '#4e4389'],
       layers: [['#f6f3e8', 13.6], ['#c47950', 4.7], ['#8471a0', 33], ['#4e4389', 8.9], ['#392d37', 14.3], ['#080709', 25.5]] },
-    { slug: 'guts-2', title: 'Guts II', sub: 'Fan art · Berserk', w: 707, h: 1000,
+    { slug: 'guts-2', title: 'Guts II', sub: 'Fan art - Berserk', w: 707, h: 1000,
       pal: ['#1c1c1c', '#f7f7f7', '#000000', '#737373'], vein: 4,
       layers: [['#f7f7f7', 20.6], ['#737373', 6.5], ['#020202', 72.9]] },
-    { slug: 'projet-tatoo', title: 'Projet tatouage', sub: 'Flash · crâne miroir', w: 707, h: 1000,
+    { slug: 'projet-tatoo', title: 'Projet tatouage', sub: 'Flash - crâne miroir', w: 707, h: 1000,
       pal: ['#d9d9d9', '#fcfcfc', '#101010', '#b10000'],
       layers: [['#fcfcfc', 75.4], ['#8d8d8d', 8.8], ['#b10000', 0.8], ['#101010', 14.9]] },
     { slug: 'bettercup', title: 'My Little Buttercup', sub: 'Affiche pop', w: 712, h: 1000,

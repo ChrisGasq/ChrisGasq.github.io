@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CHRISTOPHER GASQ — PORTFOLIO
+   CHRISTOPHER GASQ - PORTFOLIO
    Direction : aplats rouge / crème / encre (d'après « Nekokoi rouge »),
    cartes néo-brutalistes très lisibles posées sur un fond liquide vivant.
    ========================================================================== */
@@ -1108,7 +1108,8 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 }
 .big-link .arrow { margin-left: auto; transition: transform .4s var(--ease); }
 .big-link:hover { background: var(--ink); color: var(--cream); padding-left: 30px; }
-.big-link:hover .arrow { transform: rotate(45deg) scale(1.2); color: var(--red); }
+.big-link .arrow.brand svg { width: .8em; height: .8em; display: block; }
+.big-link:hover .arrow { transform: scale(1.15); color: var(--red); }
 .contact-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 70px; font-size: .8rem; }
 .contact-meta span { background: var(--ink); color: var(--cream); padding: 6px 12px; border-radius: 999px; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--ink); color: var(--cream); padding: 16px var(--pad); font-size: .74rem; }

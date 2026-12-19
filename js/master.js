@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MASTER — dossier plein écran du jeu de société + bande-son aléatoire
+   MASTER - dossier plein écran du jeu de société + bande-son aléatoire
    - La carte #master (section Projets) garde la page courte : tout le
      contenu vit dans le dossier #dossier, ouvert par-dessus la page.
    - Musique : un morceau au hasard démarre quand on arrive sur la carte
@@ -182,7 +182,7 @@
       btn.setAttribute('aria-label', playing ? 'Couper la musique' : 'Lancer la musique');
       $('.pl-title', p).textContent = t ? t.title : 'Bande-son';
       $('.pl-sub', p).textContent = waiting ? 'Clique n’importe où pour le son'
-        : t ? t.sub : `${D.tracks.length} morceaux · lecture aléatoire`;
+        : t ? t.sub : `${D.tracks.length} morceaux - lecture aléatoire`;
     });
     $$('[data-track]').forEach(b => {
       const on = +b.dataset.track === cur;
@@ -325,7 +325,7 @@
   function buildJeu() {
     const facts = [
       ['Depuis', 'Juin 2020'],
-      ['Modes', 'Tous contre un · Arène'],
+      ['Modes', 'Tous contre un - Arène'],
       ['Personnages', '4 héros et 1 boss'],
       ['Version numérique', 'Prototype de playtest v0.1.0']
     ];
@@ -346,7 +346,7 @@
             <li><button type="button" data-track="${i}">
               <span class="tr-n mono">${String(i + 1).padStart(2, '0')}</span>
               <span class="tr-t"><b>${esc(t.title)}</b><small>${esc(t.sub)}</small></span>
-              <span class="tr-d mono" data-dur="${i}">··:··</span>
+              <span class="tr-d mono" data-dur="${i}">--:--</span>
             </button></li>`).join('')}
           </ol>
           <p class="ds-note mono">Composées sur GarageBand pour iOS</p>
@@ -414,7 +414,7 @@
     full.onload = () => { if (curPerso === i) img.src = full.src; };
     full.src = `${IMG}${c.slug}.webp`;
     img.alt = `${c.name}, dessin de Christopher Gasq`;
-    $('.ds-role', p).textContent = (c.boss ? 'Le boss' : 'Héros') + (c.classe ? ' · ' + c.classe : '');
+    $('.ds-role', p).textContent = (c.boss ? 'Le boss' : 'Héros') + (c.classe ? ' - ' + c.classe : '');
     $('.ds-name', p).textContent = c.name;
     $('.ds-epithet', p).textContent = info.titre || '';
     $('.ds-lore', p).textContent = info.lore || '';
@@ -481,7 +481,7 @@
       setPips(die, v);
       die.classList.remove('rolling');
       $(`.faces li[data-f="${v}"]`, box).classList.add('hit');
-      $('.die-out', box).textContent = `Résultat : ${v} · ${d.faces[v - 1]}`;
+      $('.die-out', box).textContent = `Résultat : ${v} - ${d.faces[v - 1]}`;
     };
     if (S.reduceMotion) return finish();
     die.classList.add('rolling');
