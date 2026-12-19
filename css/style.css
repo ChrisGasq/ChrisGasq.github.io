@@ -1061,10 +1061,10 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
   font-weight: 600; font-size: .92rem; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px;
   background: var(--paper);
 }
-/* liquide qui tangue comme un bateau : la surface penche de gauche à droite, les vagues défilent */
+/* liquide à mi-hauteur : les vagues défilent, sans tangage */
 .interests li::before {
   content: ''; position: absolute; z-index: -1;
-  left: -30%; right: -30%; top: 48%; height: 200%;
+  left: 0; right: 0; top: 48%; height: 200%;
   background: var(--lq);
   -webkit-mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q10 0 20 4T40 4V8H0Z'/%3E%3C/svg%3E") 0 0 / 40px 8px repeat-x,
@@ -1072,9 +1072,8 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
           mask:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q10 0 20 4T40 4V8H0Z'/%3E%3C/svg%3E") 0 0 / 40px 8px repeat-x,
     linear-gradient(#000, #000) 0 7px / 100% calc(100% - 7px) no-repeat;
-  transform-origin: 50% 0;
-  animation: lqTangue 3.2s ease-in-out infinite, lqWave 1.6s linear infinite;
-  animation-delay: var(--d, 0s), 0s;
+  animation: lqWave 1.6s linear infinite;
+  animation-delay: var(--d, 0s);
   pointer-events: none;
 }
 .interests li.lq-red   { --lq: var(--red); }
@@ -1082,12 +1081,8 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 .interests li.lq-gold  { --lq: var(--gold); }
 .interests li.lq-lilac { --lq: #c9a2ff; }
 .interests li.lq-rose  { --lq: #ff7a7a; }
-@keyframes lqTangue {
-  0%, 100% { transform: rotate(-7deg) translateY(1px); }
-  50%      { transform: rotate(7deg) translateY(-2px); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .interests li::before { animation: none; transform: none; }
+  .interests li::before { animation: none; }
 }
 
 /* ---------- Contact ---------- */
