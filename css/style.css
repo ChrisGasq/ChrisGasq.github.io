@@ -145,6 +145,9 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
   transition: transform .6s var(--ease), background .3s;
   box-shadow: 0 0 0 2px rgba(254, 231, 231, .55);
 }
+/* logo chat « Neko » : posé sur le disque encre, au-dessus du liquide du survol */
+.logo-mark img { width: 40px; height: 40px; display: block; object-fit: contain; pointer-events: none; }
+.nav-logo .logo-mark { --lq: var(--cream); } /* liquide crème : le chat rouge ne se perd pas dans du rouge */
 .nav-links, .nav-burger, .nav-social { outline: 2px solid rgba(254, 231, 231, .45); outline-offset: 0; }
 /* liens vers GitHub et LinkedIn, à droite de l'en-tête (logos laissés en blanc, comme le demandent les marques) */
 .nav-social {
