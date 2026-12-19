@@ -7,6 +7,11 @@
 !/css/
 !/js/
 !/assets/
+!/robots.txt
+!/sitemap.xml
+!/llms.txt
+!/404.html
+!/site.webmanifest
 
 # Fichiers non utilisés par le site et notes internes
 /assets/img/art/elden-ring-2.jpg

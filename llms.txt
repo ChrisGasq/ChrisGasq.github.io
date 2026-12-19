@@ -1,0 +1,29 @@
+# Christopher Gasq
+
+> Développeur full stack basé à Angers (France), en alternance chez Stellarr Studio depuis septembre 2026 et étudiant en BTS SIO option SLAM à My Digital School Angers. Également illustrateur vectoriel, peintre et photographe.
+
+Site : https://chrisgasq.github.io/ (page unique, en français)
+
+## Profil
+
+- Poste : développeur full stack en alternance chez Stellarr Studio (https://stellarrstudio.com/), rythme 1 semaine en cours / 1 semaine en entreprise
+- Formation : BTS SIO option SLAM, My Digital School, Angers ; avant : école préparatoire d'art Solange-Baudoux (Évreux, 2020-2021), bac pro Commerce mention Bien (Sainte-Agnès, Vernon, 2017-2020)
+- Expériences précédentes : conseil client chez Celio (Angers), Maisons du Monde, Intermarché et Cultura (Évreux)
+- Langues : français, anglais intermédiaire
+
+## Compétences
+
+- Code : TypeScript, Next.js, Tailwind CSS, Prisma, Git et GitHub, VS Code
+- IA : Claude Code, Codex, Moon AI
+- Création : Adobe Illustrator (vectoriel), Photoshop, Procreate, peinture sur toile et sur bois, gouache, gravure, photographie (packshot, concert)
+
+## Projets
+
+- DailyQuest : prototype d'application mobile (non publiée) qui transforme une liste de tâches en RPG : missions, expérience, niveaux, titres, 8 thèmes visuels.
+- Master : jeu de société inventé par Christopher Gasq, puis adapté en version numérique ; règles, illustrations, univers et musiques sont de lui. 5 personnages, 2 modes de jeu.
+- Galerie vectorielle : fan arts (Final Fantasy VII, God of War, Zelda, Berserk, Vinland Saga…) et créations originales.
+
+## Liens
+
+- GitHub : https://github.com/ChrisGasq
+- LinkedIn : https://www.linkedin.com/in/christopher-gasq/

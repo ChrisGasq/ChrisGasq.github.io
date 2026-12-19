@@ -4,6 +4,18 @@
    cartes néo-brutalistes très lisibles posées sur un fond liquide vivant.
    ========================================================================== */
 
+/* ---------- Polices (hébergées en local, sous-ensemble latin, fichiers variables) ---------- */
+@font-face { font-family: 'Syne'; src: url('../assets/fonts/syne.woff2') format('woff2'); font-weight: 400 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; src: url('../assets/fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Instrument Serif'; src: url('../assets/fonts/instrument-serif.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Cinzel'; src: url('../assets/fonts/cinzel.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   --ink: #0b0203;
   --ink-2: #1a0b0c;
@@ -90,6 +102,12 @@ em, i, cite, dfn, var, address, blockquote, q { font-style: normal; }
 }
 #loader.done { clip-path: inset(0 0 100% 0); }
 #loader.gone { display: none; }
+/* Sans JavaScript (ou robot), le loader ne doit jamais cacher la page */
+html:not(.js) #loader { display: none; }
+
+/* Lien d'évitement : visible seulement au clavier */
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 2000; padding: 10px 16px; background: var(--ink); color: var(--cream); font-family: var(--f-mono); font-size: .85rem; border: 2px solid var(--cream); transition: top .2s; }
+.skip-link:focus { top: 12px; }
 /* La largeur suit le nom (« CHRISTOPHER » dépassait la boîte de 560 px vers la droite) :
    le bloc entier est ainsi centré, et son contenu aussi. */
 .loader-inner { width: max-content; min-width: min(560px, 86vw); max-width: 92vw; text-align: center; }
@@ -1129,7 +1147,7 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 .contact-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 70px; font-size: .8rem; }
 .contact-meta span { background: var(--ink); color: var(--cream); padding: 6px 12px; border-radius: 999px; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--ink); color: var(--cream); padding: 16px var(--pad); font-size: .74rem; }
-.konami { opacity: .4; }
+.konami { opacity: .72; }
 
 /* ---------- Visionneuse ---------- */
 .lightbox {

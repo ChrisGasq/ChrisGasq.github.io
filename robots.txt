@@ -1,0 +1,6 @@
+# Portfolio de Christopher Gasq - tous les robots sont les bienvenus,
+# y compris les moteurs de réponse IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…)
+User-agent: *
+Allow: /
+
+Sitemap: https://chrisgasq.github.io/sitemap.xml

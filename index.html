@@ -3,19 +3,106 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Christopher Gasq - Développeur full stack & artiste</title>
-  <meta name="description" content="Portfolio de Christopher Gasq : développeur full stack en alternance chez Stellarr studio (BTS SIO), illustrateur vectoriel, peintre et photographe." />
+  <title>Christopher Gasq - Développeur full stack & illustrateur à Angers</title>
+  <meta name="description" content="Christopher Gasq, développeur full stack en alternance chez Stellarr Studio (BTS SIO, My Digital School Angers), illustrateur vectoriel, peintre et photographe. Projets : DailyQuest et Master." />
+  <meta name="author" content="Christopher Gasq" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://chrisgasq.github.io/" />
   <meta name="theme-color" content="#f20202" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/logo/favicon-64.png" />
   <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612192300" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="alternate" type="text/plain" title="Résumé pour les IA" href="llms.txt" />
+
+  <!-- Aperçu de partage -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Christopher Gasq" />
+  <meta property="og:title" content="Christopher Gasq - Développeur full stack & illustrateur" />
+  <meta property="og:description" content="Développeur full stack en alternance chez Stellarr Studio, illustrateur vectoriel, peintre et photographe à Angers." />
+  <meta property="og:url" content="https://chrisgasq.github.io/" />
+  <meta property="og:image" content="https://chrisgasq.github.io/assets/img/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Christopher Gasq, développeur full stack et artiste" />
+  <meta property="profile:first_name" content="Christopher" />
+  <meta property="profile:last_name" content="Gasq" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Christopher Gasq - Développeur full stack & illustrateur" />
+  <meta name="twitter:description" content="Développeur full stack en alternance chez Stellarr Studio, illustrateur vectoriel, peintre et photographe à Angers." />
+  <meta name="twitter:image" content="https://chrisgasq.github.io/assets/img/og/og-image.jpg" />
+
+  <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=202612192239" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://chrisgasq.github.io/#christopher",
+        "name": "Christopher Gasq",
+        "givenName": "Christopher",
+        "familyName": "Gasq",
+        "url": "https://chrisgasq.github.io/",
+        "image": "https://chrisgasq.github.io/assets/img/logo/neko-512.png",
+        "jobTitle": "Développeur full stack en alternance",
+        "description": "Développeur full stack en alternance chez Stellarr Studio, étudiant en BTS SIO option SLAM à My Digital School (Angers), illustrateur vectoriel, peintre et photographe.",
+        "worksFor": { "@type": "Organization", "name": "Stellarr Studio", "url": "https://stellarrstudio.com/" },
+        "alumniOf": [
+          { "@type": "EducationalOrganization", "name": "École préparatoire d'art Solange-Baudoux, Évreux" },
+          { "@type": "EducationalOrganization", "name": "Lycée Sainte-Agnès, Vernon" }
+        ],
+        "affiliation": { "@type": "EducationalOrganization", "name": "My Digital School Angers" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Angers", "addressCountry": "FR" },
+        "knowsLanguage": ["fr", "en"],
+        "knowsAbout": ["Développement web full stack", "TypeScript", "Next.js", "Tailwind CSS", "Prisma", "Git", "Illustration vectorielle", "Adobe Illustrator", "Photoshop", "Procreate", "Peinture", "Gravure", "Photographie", "Game design"],
+        "sameAs": ["https://github.com/ChrisGasq", "https://www.linkedin.com/in/christopher-gasq/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://chrisgasq.github.io/#site",
+        "url": "https://chrisgasq.github.io/",
+        "name": "Christopher Gasq - Portfolio",
+        "inLanguage": "fr-FR",
+        "author": { "@id": "https://chrisgasq.github.io/#christopher" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://chrisgasq.github.io/#page",
+        "url": "https://chrisgasq.github.io/",
+        "name": "Christopher Gasq - Développeur full stack & illustrateur à Angers",
+        "inLanguage": "fr-FR",
+        "isPartOf": { "@id": "https://chrisgasq.github.io/#site" },
+        "mainEntity": { "@id": "https://chrisgasq.github.io/#christopher" },
+        "primaryImageOfPage": "https://chrisgasq.github.io/assets/img/og/og-image.jpg"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "DailyQuest",
+        "applicationCategory": "LifestyleApplication",
+        "description": "Prototype d'application mobile qui transforme une liste de tâches en RPG : chaque mission rapporte de l'expérience, fait monter de niveau et débloque des titres. Non publiée.",
+        "image": "https://chrisgasq.github.io/assets/img/dailyquest/app-icon.png",
+        "creator": { "@id": "https://chrisgasq.github.io/#christopher" }
+      },
+      {
+        "@type": "Game",
+        "name": "Master",
+        "description": "Jeu de société créé par Christopher Gasq, avec une version numérique : règles, illustrations, univers et musiques sont de lui. Cinq personnages, deux modes de jeu.",
+        "image": "https://chrisgasq.github.io/assets/img/master/key-art-sm.jpg",
+        "creator": { "@id": "https://chrisgasq.github.io/#christopher" },
+        "genre": "Jeu de société"
+      }
+    ]
+  }
+  </script>
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('a11y')==='1')document.documentElement.classList.add('a11y');}catch(e){}</script>
 </head>
 <body>
+  <a class="skip-link" href="#profil">Aller au contenu</a>
 
   <!-- Fond liquide -->
   <canvas id="liquid" aria-hidden="true"></canvas>
@@ -70,7 +157,7 @@
 
   <div class="progress" aria-hidden="true"><span></span></div>
 
-  <main>
+  <main id="contenu">
 
     <!-- ============ HERO ============ -->
     <section id="hero" class="hero" data-section="hero">
@@ -80,13 +167,13 @@
       </div>
 
       <h1 class="hero-name" aria-label="Christopher Gasq">
-        <span class="line line-1" data-split>CHRIS|TOPHER</span>
+        <span class="line line-1" data-split data-break="5">CHRISTOPHER</span>
         <span class="line line-2"><span class="outline" data-split>GASQ</span><em class="hero-role">développeur<br />&amp; artiste</em></span>
       </h1>
 
       <div class="hero-bottom">
         <div class="hero-card">
-          <p><strong>Développeur full stack</strong> en alternance chez <strong>Stellarr studio</strong>, en BTS SIO à My-Digital-School (Angers).</p>
+          <p><strong>Développeur full stack</strong> en alternance chez <strong>Stellarr studio</strong>, en BTS SIO option SLAM à My Digital School (Angers).</p>
           <p>Passé par le commerce et une prépa d'art&nbsp;: je code des interfaces et je dessine des silhouettes.</p>
           <div class="hero-cta">
             <a href="#projets" class="btn btn-ink magnetic" data-cursor="go">Voir les projets</a>
@@ -94,7 +181,7 @@
           </div>
         </div>
 
-        <a href="#profil" class="badge" aria-label="Défiler vers le profil" data-cursor="go">
+        <a href="#profil" class="badge" aria-label="Développeur, illustrateur, photographe, peintre : défiler vers le profil" data-cursor="go">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="circlePath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
             <!-- textLength = circonférence (527,8) moins un espace : le texte fait exactement un tour -->
@@ -244,7 +331,64 @@
           <h2 class="sec-title" data-split>Vectoriel</h2>
           <p class="sec-intro"><span class="ink-soft">Silhouettes, aplats et marbrures&nbsp;: <b>survole</b> une œuvre, le fond prend sa palette&nbsp;; <b>clique</b>, elle se décompile en calques</span></p>
         </header>
-        <div class="vgrid" id="vgrid"></div>
+        <div class="vgrid" id="vgrid">
+          <figure class="vcard wide">
+            <img src="assets/img/vectoriel/nekokoi-rouge-sm.jpg" alt="Nekokoi rouge - Marbrure &amp; encre" loading="lazy" decoding="async" width="1000" height="698" />
+            <figcaption class="vc-cap"><h3>Nekokoi rouge</h3><p>Marbrure &amp; encre</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/cloud-sm.jpg" alt="Cloud - Fan art - Final Fantasy VII" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Cloud</h3><p>Fan art - Final Fantasy VII</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/sephiroth-sm.jpg" alt="Sephiroth - Fan art - Final Fantasy VII" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Sephiroth</h3><p>Fan art - Final Fantasy VII</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/god-of-war-sm.jpg" alt="God of War - Fan art - God of War" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>God of War</h3><p>Fan art - God of War</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/zelda-tp-sm.jpg" alt="Twilight Princess - Fan art - Zelda" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Twilight Princess</h3><p>Fan art - Zelda</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/carnet-de-l-apothicaire-sm.jpg" alt="Carnets de l'apothicaire - Fan art - anime" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Carnets de l'apothicaire</h3><p>Fan art - anime</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/vinland-saga-sm.jpg" alt="Vinland Saga - Fan art - manga" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Vinland Saga</h3><p>Fan art - manga</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/stanger-things-sm.jpg" alt="Stranger Things - Fan art - série" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Stranger Things</h3><p>Fan art - série</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/undertale-sm.jpg" alt="Undertale - Fan art - jeu vidéo" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Undertale</h3><p>Fan art - jeu vidéo</p></figcaption>
+          </figure>
+          <figure class="vcard wide">
+            <img src="assets/img/vectoriel/guts-1-sm.jpg" alt="Guts I - Fan art - Berserk" loading="lazy" decoding="async" width="1000" height="707" />
+            <figcaption class="vc-cap"><h3>Guts I</h3><p>Fan art - Berserk</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/trunks-sm.jpg" alt="Trunks - Fan art - Dragon Ball" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Trunks</h3><p>Fan art - Dragon Ball</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/guts-2-sm.jpg" alt="Guts II - Fan art - Berserk" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Guts II</h3><p>Fan art - Berserk</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/projet-tatoo-sm.jpg" alt="Projet tatouage - Flash - crâne miroir" loading="lazy" decoding="async" width="707" height="1000" />
+            <figcaption class="vc-cap"><h3>Projet tatouage</h3><p>Flash - crâne miroir</p></figcaption>
+          </figure>
+          <figure class="vcard">
+            <img src="assets/img/vectoriel/bettercup-sm.jpg" alt="My Little Buttercup - Affiche pop" loading="lazy" decoding="async" width="712" height="1000" />
+            <figcaption class="vc-cap"><h3>My Little Buttercup</h3><p>Affiche pop</p></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -255,7 +399,48 @@
           <h2 class="sec-title" data-split>Atelier</h2>
           <p class="sec-intro"><span class="ink-soft">Toile, bois, gravure, crayon&nbsp;: le fait-main, loin de l'écran</span></p>
         </header>
-        <div class="atelier-track" id="atelier-track"></div>
+        <div class="atelier-track" id="atelier-track">
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.82 + 28px)">
+            <div class="pic"><img src="assets/img/art/elden-ring-sm.jpg" alt="Elden Ring, peinture sur toile" loading="lazy" decoding="async" width="591" height="720" /></div>
+            <figcaption><b>Elden Ring</b><span>Peinture sur toile</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 1.778 + 28px)">
+            <div class="pic"><img src="assets/img/art/luffy-bois-sm.jpg" alt="Gear 5, peinture sur bois" loading="lazy" decoding="async" width="720" height="405" /></div>
+            <figcaption><b>Gear 5</b><span>Peinture sur bois</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.562 + 28px)">
+            <div class="pic"><img src="assets/img/art/gojo-bois-sm.jpg" alt="Gojo, peinture sur bois" loading="lazy" decoding="async" width="405" height="720" /></div>
+            <figcaption><b>Gojo</b><span>Peinture sur bois</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 1.778 + 28px)">
+            <div class="pic"><img src="assets/img/art/dessous-de-verre-sm.jpg" alt="Dessous de verre, série de 8, peints à la main" loading="lazy" decoding="async" width="720" height="405" /></div>
+            <figcaption><b>Dessous de verre</b><span>Série de 8, peints à la main</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.73 + 28px)">
+            <div class="pic"><img src="assets/img/art/gorillaz-sm.jpg" alt="Gorillaz, peinture &amp; collage" loading="lazy" decoding="async" width="526" height="720" /></div>
+            <figcaption><b>Gorillaz</b><span>Peinture &amp; collage</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.75 + 28px)">
+            <div class="pic"><img src="assets/img/art/giratina-sm.jpg" alt="Giratina, coque peinte à la main" loading="lazy" decoding="async" width="540" height="720" /></div>
+            <figcaption><b>Giratina</b><span>Coque peinte à la main</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.75 + 28px)">
+            <div class="pic"><img src="assets/img/art/gravure-sm.jpg" alt="Gravure, taille de la plaque" loading="lazy" decoding="async" width="540" height="720" /></div>
+            <figcaption><b>Gravure</b><span>Taille de la plaque</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.75 + 28px)">
+            <div class="pic"><img src="assets/img/art/impressions-sm.jpg" alt="Impressions, tirages de la gravure" loading="lazy" decoding="async" width="540" height="720" /></div>
+            <figcaption><b>Impressions</b><span>Tirages de la gravure</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.562 + 28px)">
+            <div class="pic"><img src="assets/img/art/dark-vador-pete-sm.jpg" alt="Dark Vador pété, pièce peinte, en situation" loading="lazy" decoding="async" width="405" height="720" /></div>
+            <figcaption><b>Dark Vador pété</b><span>Pièce peinte, en situation</span></figcaption>
+          </figure>
+          <figure class="frame" style="width:calc((min(52vh, 520px) - 74px) * 0.724 + 28px)">
+            <div class="pic"><img src="assets/img/art/test-crane-sm.jpg" alt="Étude de crâne, crayon graphite, 2022" loading="lazy" decoding="async" width="522" height="720" /></div>
+            <figcaption><b>Étude de crâne</b><span>Crayon graphite, 2022</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -269,7 +454,7 @@
         <div class="photo-grid">
           <article class="studio reveal">
             <div class="studio-stage" data-cursor="voir">
-              <img id="studio-img" src="assets/img/photos/scandal-3-sm.jpg" alt="Packshot du parfum Scandal sous lumière violette" />
+              <img id="studio-img" src="assets/img/photos/scandal-3-sm.jpg" alt="Packshot du parfum Scandal sous lumière violette" width="480" height="720" />
             </div>
             <div class="studio-panel">
               <h3>Scandal</h3>
@@ -281,13 +466,13 @@
           <article class="live reveal">
             <h3>Granel</h3>
             <div class="live-pair">
-              <figure data-group="live" data-index="0" data-cursor="voir"><img src="assets/img/photos/granel-1-sm.jpg" alt="Granel sur scène, lumière violette, public les mains levées" loading="lazy" /></figure>
-              <figure data-group="live" data-index="1" data-cursor="voir"><img src="assets/img/photos/granel-2-sm.jpg" alt="Granel en plein saut dans la fumée de scène" loading="lazy" /></figure>
+              <figure data-group="live" data-index="0" data-cursor="voir"><img src="assets/img/photos/granel-1-sm.jpg" alt="Granel sur scène, lumière violette, public les mains levées" loading="lazy" width="540" height="720" /></figure>
+              <figure data-group="live" data-index="1" data-cursor="voir"><img src="assets/img/photos/granel-2-sm.jpg" alt="Granel en plein saut dans la fumée de scène" loading="lazy" width="540" height="720" /></figure>
             </div>
           </article>
 
           <article class="figurine reveal" data-group="fig" data-index="0" data-cursor="voir">
-            <img src="assets/img/photos/soldat-76-rouge-sm.jpg" alt="Figurine Soldat 76 éclairée en rouge" loading="lazy" />
+            <img src="assets/img/photos/soldat-76-rouge-sm.jpg" alt="Figurine Soldat 76 éclairée en rouge" loading="lazy" width="480" height="720" />
             <div class="fig-cap"><h3>Soldat 76</h3><p>Une seule source, rouge</p></div>
           </article>
         </div>
@@ -295,9 +480,9 @@
         <!-- Presse -->
         <article class="presse reveal" id="presse" data-section="presse">
           <div class="presse-pages" data-cursor="lire">
-            <figure class="page pg1" data-group="press" data-index="0"><img src="assets/img/articles/mon-premier-1-sm.jpg" alt="Article « Les arts appliqués », page 1" loading="lazy" /></figure>
-            <figure class="page pg2" data-group="press" data-index="1"><img src="assets/img/articles/mon-premier-2-sm.jpg" alt="Article « La prépa de la Maison des arts #2 », photo d'atelier" loading="lazy" /></figure>
-            <figure class="page pg3" data-group="press" data-index="2"><img src="assets/img/articles/mon-premier-3-sm.jpg" alt="Article, texte de l'interview" loading="lazy" /></figure>
+            <figure class="page pg1" data-group="press" data-index="0"><img src="assets/img/articles/mon-premier-1-sm.jpg" alt="Article « Les arts appliqués », page 1" loading="lazy" width="531" height="720" /></figure>
+            <figure class="page pg2" data-group="press" data-index="1"><img src="assets/img/articles/mon-premier-2-sm.jpg" alt="Article « La prépa de la Maison des arts #2 », photo d'atelier" loading="lazy" width="720" height="505" /></figure>
+            <figure class="page pg3" data-group="press" data-index="2"><img src="assets/img/articles/mon-premier-3-sm.jpg" alt="Article, texte de l'interview" loading="lazy" width="720" height="457" /></figure>
           </div>
           <div class="presse-text">
             <h3>La prépa de la Maison des arts</h3>
@@ -339,11 +524,11 @@
             </ul>
           </div>
           <div class="phones" data-cursor="voir">
-            <figure class="phone p1" data-group="dq" data-index="0"><img src="assets/img/dailyquest/acceuil-sm.jpg" alt="DailyQuest - écran d'accueil avec la liste des quêtes" loading="lazy" /></figure>
-            <figure class="phone p2" data-group="dq" data-index="1"><img src="assets/img/dailyquest/nouvelle-mission-sm.jpg" alt="DailyQuest - création d'une nouvelle mission" loading="lazy" /></figure>
-            <figure class="phone p3" data-group="dq" data-index="2"><img src="assets/img/dailyquest/themes-sm.jpg" alt="DailyQuest - choix parmi huit thèmes" loading="lazy" /></figure>
-            <figure class="phone p4" data-group="dq" data-index="3"><img src="assets/img/dailyquest/profil-sm.jpg" alt="DailyQuest - profil et statistiques" loading="lazy" /></figure>
-            <figure class="phone p5" data-group="dq" data-index="4"><img src="assets/img/dailyquest/999-sm.jpg" alt="DailyQuest - compte admin niveau 999, thème doré" loading="lazy" /></figure>
+            <figure class="phone p1" data-group="dq" data-index="0"><img src="assets/img/dailyquest/acceuil-sm.jpg" alt="DailyQuest - écran d'accueil avec la liste des quêtes" loading="lazy" width="332" height="720" /></figure>
+            <figure class="phone p2" data-group="dq" data-index="1"><img src="assets/img/dailyquest/nouvelle-mission-sm.jpg" alt="DailyQuest - création d'une nouvelle mission" loading="lazy" width="332" height="720" /></figure>
+            <figure class="phone p3" data-group="dq" data-index="2"><img src="assets/img/dailyquest/themes-sm.jpg" alt="DailyQuest - choix parmi huit thèmes" loading="lazy" width="332" height="720" /></figure>
+            <figure class="phone p4" data-group="dq" data-index="3"><img src="assets/img/dailyquest/profil-sm.jpg" alt="DailyQuest - profil et statistiques" loading="lazy" width="332" height="720" /></figure>
+            <figure class="phone p5" data-group="dq" data-index="4"><img src="assets/img/dailyquest/999-sm.jpg" alt="DailyQuest - compte admin niveau 999, thème doré" loading="lazy" width="332" height="720" /></figure>
           </div>
         </article>
 
@@ -354,11 +539,11 @@
               <img src="assets/img/master/key-art-sm.jpg" alt="" width="1100" height="619" loading="lazy" />
             </button>
             <div class="ms-fan" role="group" aria-label="Les personnages de Master">
-              <button class="ms-card" type="button" data-ds-open="perso" data-perso="tane" style="--c:#d0247f" aria-label="Tane"><img src="assets/img/master/tane-sm.jpg" alt="" loading="lazy" /><span>Tane</span></button>
-              <button class="ms-card" type="button" data-ds-open="perso" data-perso="albeorth" style="--c:#2d62d6" aria-label="Albéorth"><img src="assets/img/master/albeorth-sm.jpg" alt="" loading="lazy" /><span>Albéorth</span></button>
-              <button class="ms-card" type="button" data-ds-open="perso" data-perso="ulgor" style="--c:#d4141f" aria-label="Ulgor, le boss"><img src="assets/img/master/ulgor-sm.jpg" alt="" loading="lazy" /><span>Ulgor</span></button>
-              <button class="ms-card" type="button" data-ds-open="perso" data-perso="darbur" style="--c:#c97424" aria-label="Darbur"><img src="assets/img/master/darbur-sm.jpg" alt="" loading="lazy" /><span>Darbur</span></button>
-              <button class="ms-card" type="button" data-ds-open="perso" data-perso="anna" style="--c:#8a3ae0" aria-label="Anna"><img src="assets/img/master/anna-sm.jpg" alt="" loading="lazy" /><span>Anna</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="tane" style="--c:#d0247f" aria-label="Tane"><img src="assets/img/master/tane-sm.jpg" alt="" loading="lazy" width="640" height="905" /><span>Tane</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="albeorth" style="--c:#2d62d6" aria-label="Albéorth"><img src="assets/img/master/albeorth-sm.jpg" alt="" loading="lazy" width="640" height="905" /><span>Albéorth</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="ulgor" style="--c:#d4141f" aria-label="Ulgor, le boss"><img src="assets/img/master/ulgor-sm.jpg" alt="" loading="lazy" width="640" height="916" /><span>Ulgor</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="darbur" style="--c:#c97424" aria-label="Darbur"><img src="assets/img/master/darbur-sm.jpg" alt="" loading="lazy" width="640" height="905" /><span>Darbur</span></button>
+              <button class="ms-card" type="button" data-ds-open="perso" data-perso="anna" style="--c:#8a3ae0" aria-label="Anna"><img src="assets/img/master/anna-sm.jpg" alt="" loading="lazy" width="640" height="905" /><span>Anna</span></button>
             </div>
           </div>
           <div class="ms-text">
@@ -391,7 +576,22 @@
         </header>
 
         <div class="inventory reveal">
-          <div class="inv-grid" id="inv-grid"></div>
+          <div class="inv-grid" id="inv-grid">
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/typescript.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>TypeScript</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/nextjs.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Next.js</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/tailwindcss.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Tailwind CSS</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/prisma.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Prisma</small></span>
+            <span class="slot"><span class="slot-ico duo"><img src="assets/img/logos/git.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /><img src="assets/img/logos/github.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Git &amp; GitHub</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/visualstudiocode.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>VS Code</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/claude-code.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Claude Code</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/codex.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Codex</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/moon-ai.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Moon AI</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/photoshop.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Photoshop</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/illustrator.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Illustrator</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/procreate.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Procreate</small></span>
+            <span class="slot"><span class="slot-ico"><img src="assets/img/logos/openoffice.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>OpenOffice</small></span>
+            <span class="slot"><span class="slot-ico flag"><img src="assets/img/logos/english.svg" alt="" width="64" height="64" loading="lazy" decoding="async" /></span><small>Anglais</small></span>
+          </div>
           <aside class="inv-info" id="inv-info" aria-live="polite">
             <p class="mono kicker" id="inv-cat">Survole un objet</p>
             <h3 id="inv-name">Inventaire</h3>
@@ -499,9 +699,9 @@
     </filter>
   </svg>
 
-  <script src="js/data.js?v=202612192000"></script>
-  <script src="js/liquid.js?v=202612192300"></script>
-  <script src="js/main.js?v=202612192100"></script>
-  <script src="js/master.js?v=202612192000"></script>
+  <script src="js/data.js?v=202612192239"></script>
+  <script src="js/liquid.js?v=202612192239"></script>
+  <script src="js/main.js?v=202612192239"></script>
+  <script src="js/master.js?v=202612192239"></script>
 </body>
 </html>

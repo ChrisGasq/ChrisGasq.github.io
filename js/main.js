@@ -44,9 +44,16 @@
   // Chaque mot est regroupé dans un .word insécable : le navigateur ne peut plus
   // couper entre deux lettres (sinon une lettre se retrouve seule à la ligne).
   function split(el) {
-    const text = el.textContent;
+    // data-break="n" : coupure possible après n lettres (le HTML garde le mot entier, lisible par les robots)
+    const brk = parseInt(el.dataset.break, 10);
+    const raw = el.textContent;
+    const text = brk > 0 ? raw.slice(0, brk) + '|' + raw.slice(brk) : raw;
     el.textContent = '';
-    el.setAttribute('aria-label', text.replace(/\|/g, '').replace(/\s+/g, ' ').trim());
+    // texte lisible gardé dans un span masqué (aria-label est interdit sur un span)
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = text.replace(/\|/g, '').replace(/\s+/g, ' ').trim();
+    el.appendChild(sr);
     let i = 0, word = null;
     for (const ch of text) {
       if (ch === '|') { word = null; const br = document.createElement('span'); br.className = 'br'; el.appendChild(br); continue; }
@@ -316,11 +323,11 @@
      Galerie vectorielle
      ------------------------------------------------------------------ */
   const vgrid = $('#vgrid');
+  vgrid.textContent = '';   // remplace la version statique (lisible sans JS, pour les moteurs)
   D.vectoriel.forEach((v, i) => {
     const fig = document.createElement('figure');
     fig.className = 'vcard' + (v.wide ? ' wide' : '');
     fig.tabIndex = 0;
-    fig.setAttribute('role', 'button');
     fig.setAttribute('aria-label', `${v.title} - ouvrir et décompiler`);
     fig.dataset.cursor = 'décompiler';
     const sw = v.layers.map(([h, p]) => `<i style="flex:${Math.max(p, 2)};background:${h}"></i>`).join('');
@@ -351,6 +358,7 @@
      ------------------------------------------------------------------ */
   const atelier = $('#atelier');
   const track = $('#atelier-track');
+  track.textContent = '';   // idem : version statique remplacée
   D.atelier.forEach((a, i) => {
     const fig = document.createElement('figure');
     fig.className = 'frame';
@@ -358,7 +366,6 @@
     fig.style.width = `calc((min(52vh, 520px) - 74px) * ${a.ratio} + 28px)`;
     fig.dataset.cursor = 'voir';
     fig.tabIndex = 0;
-    fig.setAttribute('role', 'button');
     fig.setAttribute('aria-label', `${a.title} - ${a.tech}`);
     fig.innerHTML = `
       <div class="pic"><img src="${IMG}art/${a.src}-sm.jpg" alt="${a.title}, ${a.tech.toLowerCase()}" loading="lazy" />
@@ -513,6 +520,7 @@
     [null, 'Emplacement libre', 'Libre', 'Réservé à la prochaine compétence. L’alternance s’en charge.']
   ];
   const inv = $('#inv-grid'), invCat = $('#inv-cat'), invName = $('#inv-name'), invDesc = $('#inv-desc'), invInfo = $('#inv-info');
+  inv.textContent = '';     // idem : version statique remplacée
   ITEMS.forEach(([logos, name, cat, desc]) => {
     const b = document.createElement('button');
     b.type = 'button';
