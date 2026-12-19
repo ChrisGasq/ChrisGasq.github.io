@@ -1,29 +1,92 @@
 # Christopher Gasq
 
-> Développeur full stack basé à Angers (France), en alternance chez Stellarr Studio depuis septembre 2026 et étudiant en BTS SIO option SLAM à My Digital School Angers. Également illustrateur vectoriel, peintre et photographe.
+> Christopher Gasq est un développeur full stack basé à Angers (France), en alternance chez Stellarr Studio depuis le 1er septembre 2026 et étudiant en BTS SIO option SLAM à My Digital School Angers. Formé aussi en école préparatoire d'art, il est illustrateur vectoriel, peintre, graveur et photographe. Son portfolio réunit ces deux facettes : « la logique d'un côté, la création de l'autre ».
 
-Site : https://chrisgasq.github.io/ (page unique, en français)
+- Site : https://chrisgasq.github.io/ (portfolio en une page, en français)
+- GitHub : https://github.com/ChrisGasq
+- LinkedIn : https://www.linkedin.com/in/christopher-gasq/
+- Contact : par LinkedIn ou GitHub
 
-## Profil
+## En bref
 
-- Poste : développeur full stack en alternance chez Stellarr Studio (https://stellarrstudio.com/), rythme 1 semaine en cours / 1 semaine en entreprise
-- Formation : BTS SIO option SLAM, My Digital School, Angers ; avant : école préparatoire d'art Solange-Baudoux (Évreux, 2020-2021), bac pro Commerce mention Bien (Sainte-Agnès, Vernon, 2017-2020)
-- Expériences précédentes : conseil client chez Celio (Angers), Maisons du Monde, Intermarché et Cultura (Évreux)
-- Langues : français, anglais intermédiaire
+- Nom : Christopher Gasq
+- Métier : développeur full stack (alternance) et artiste
+- Entreprise : Stellarr Studio (https://stellarrstudio.com/), depuis le 01/09/2026
+- Formation en cours : BTS SIO (Services informatiques aux organisations), option SLAM (solutions logicielles et applications métiers), My Digital School, Angers
+- Rythme : une semaine en cours, une semaine en entreprise
+- Ville : Angers, France
+- Langues : français (langue maternelle), anglais intermédiaire
+- Qualités mises en avant : organisé, autonome, créatif, curieux, observateur, logique, esprit d'équipe, adaptable
 
-## Compétences
+## Parcours
 
-- Code : TypeScript, Next.js, Tailwind CSS, Prisma, Git et GitHub, VS Code
-- IA : Claude Code, Codex, Moon AI
-- Création : Adobe Illustrator (vectoriel), Photoshop, Procreate, peinture sur toile et sur bois, gouache, gravure, photographie (packshot, concert)
+Du plus récent au plus ancien :
+
+- Depuis 09/2026 : développeur full stack en alternance chez Stellarr Studio, en parallèle du BTS SIO à My Digital School (Angers)
+- 10/2025 - 08/2026 : conseil client chez Celio, Espace Anjou (Angers) : demandes rapides, prise d'appels, gestion des conflits
+- 10/2024 - 02/2025 : conseil client chez Maisons du Monde (Évreux) : préparation de commandes, mise en avant des produits
+- 11/2023 - 01/2024 : mise en avant des produits chez Intermarché (Évreux)
+- 11/2021 - 02/2023 : conseil client chez Cultura (Évreux) : animation des rayons jeux et art, gestion des commandes
+- 2020 - 2021 : école préparatoire d'art Solange-Baudoux (Évreux) : dessin, peinture, gouache, gravure
+- 2017 - 2020 : bac professionnel Commerce, mention Bien, lycée Sainte-Agnès (Vernon)
+
+Son parcours va du commerce à l'art puis au code : le développement réunit pour lui la rigueur et le plaisir de créer.
+
+## Compétences et outils
+
+- Développement : TypeScript, Next.js (App Router), Tailwind CSS, Prisma (ORM), Git et GitHub, VS Code
+- Assistants IA de développement : Claude Code, Codex, Moon AI (l'IA de Stellarr Studio)
+- Création numérique : Adobe Illustrator (illustration vectorielle), Photoshop (retouche, peinture numérique), Procreate (dessin sur tablette)
+- Techniques traditionnelles : peinture sur toile et sur bois, gouache, collage, gravure, crayon graphite
+- Photographie : packshot en studio, photo de concert, mise en lumière de figurines
+- Bureautique : OpenOffice
 
 ## Projets
 
-- DailyQuest : prototype d'application mobile (non publiée) qui transforme une liste de tâches en RPG : missions, expérience, niveaux, titres, 8 thèmes visuels.
-- Master : jeu de société inventé par Christopher Gasq, puis adapté en version numérique ; règles, illustrations, univers et musiques sont de lui. 5 personnages, 2 modes de jeu.
-- Galerie vectorielle : fan arts (Final Fantasy VII, God of War, Zelda, Berserk, Vinland Saga…) et créations originales.
+### DailyQuest (application mobile, prototype)
 
-## Liens
+Prototype d'application mobile, non publié, qui transforme une liste de tâches en jeu de rôle (RPG). Chaque mission accomplie rapporte de l'expérience (EXP), fait monter de niveau et débloque des titres, d'« Aventurier » à « Légende absolue » (niveau 999).
 
-- GitHub : https://github.com/ChrisGasq
-- LinkedIn : https://www.linkedin.com/in/christopher-gasq/
+- 8 thèmes visuels : Héros, Nature, Démon, Pirate, Steampunk, Samouraï, Ancien, Cyberpunk
+- 5 catégories de missions : Travail, Santé, Études, Personnel, Développement
+- Profil, séries, historique et un mode administrateur
+
+### Master (jeu de société et version numérique)
+
+Jeu de plateau inventé par Christopher Gasq pendant une nuit blanche en juin 2020, devenu des années plus tard un vrai jeu de société, puis une version numérique (prototype de playtest). Les règles, les illustrations, l'univers et les musiques sont de lui.
+
+- Univers : des héros s'unissent contre Ulgor, le Maître Corrompu
+- 5 personnages : Tane (tireuse, elfe du ciel), Albéorth (guerrier), Darbur (tank, forgeron), Anna (nouvelle venue de la version numérique) et Ulgor (le boss)
+- 2 modes : « Tous contre un » (les héros contre Ulgor) et « Arène » (les héros s'affrontent)
+- Bande-son originale de 3 morceaux : thème du menu, héros contre le boss, héros contre héros
+
+### Ce portfolio
+
+Site statique écrit à la main en HTML, CSS et JavaScript, sans framework, hébergé sur GitHub Pages. Il comporte un fond liquide en WebGL inspiré de l'outil Fluidité de Photoshop, un parcours présenté comme un « git log », des illustrations vectorielles qui se décomposent en calques, un mode lisible sans animation pour l'accessibilité et un easter egg (code Konami).
+
+## Œuvres
+
+### Illustration vectorielle
+
+Style : silhouettes, aplats et marbrures, réalisés sur Illustrator.
+
+- Créations originales : Nekokoi rouge (marbrure et encre), My Little Buttercup (affiche pop), Projet tatouage (flash, crâne miroir)
+- Fan arts : Cloud et Sephiroth (Final Fantasy VII), God of War, Twilight Princess (Zelda), Les Carnets de l'apothicaire, Vinland Saga, Stranger Things, Undertale, Guts (Berserk, deux versions), Trunks (Dragon Ball)
+
+### Atelier (fait main)
+
+Elden Ring (peinture sur toile), Gear 5 et Gojo (peintures sur bois), une série de 8 dessous de verre peints à la main, Gorillaz (peinture et collage), Giratina (coque peinte à la main), une gravure et ses tirages, une pièce Dark Vador peinte et une étude de crâne au crayon graphite (2022).
+
+### Photographie
+
+- Scandal : packshot d'un flacon de parfum en studio, avec fond, contre-jour et gélatines colorées
+- Granel : photos de concert, sur scène dans la lumière et la fumée
+- Soldat 76 : figurine éclairée par une seule source rouge
+
+### Presse
+
+Interviewé dans un reportage sur la classe préparatoire de la Maison des arts Solange-Baudoux à Évreux, pendant un atelier de gouache.
+
+## Centres d'intérêt
+
+Jeux vidéo, création de jeux de société, art graphique, photographie, musique.
