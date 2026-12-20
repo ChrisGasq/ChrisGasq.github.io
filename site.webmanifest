@@ -9,6 +9,7 @@
   "theme_color": "#f20202",
   "icons": [
     { "src": "assets/img/logo/neko-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "assets/img/logo/favicon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/img/logo/neko-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
