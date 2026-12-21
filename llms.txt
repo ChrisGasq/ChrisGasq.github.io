@@ -2,10 +2,12 @@
 
 > Christopher Gasq est un développeur full stack basé à Angers (France), en alternance chez Stellarr Studio depuis le 1er septembre 2026 et étudiant en BTS SIO option SLAM à My Digital School Angers. Formé aussi en école préparatoire d'art, il est illustrateur vectoriel, peintre, graveur et photographe. Son portfolio réunit ces deux facettes : « la logique d'un côté, la création de l'autre ».
 
-- Site : https://chrisgasq.github.io/ (portfolio en une page, en français)
+- Site : https://christopher-dev.fr/ (portfolio en une page, en français)
 - GitHub : https://github.com/ChrisGasq
 - LinkedIn : https://www.linkedin.com/in/christopher-gasq/
 - Contact : par LinkedIn ou GitHub
+- Mentions légales : https://christopher-dev.fr/mentions-legales.html
+- Confidentialité : https://christopher-dev.fr/confidentialite.html (aucun cookie, aucun suivi)
 
 ## En bref
 
@@ -62,7 +64,7 @@ Jeu de plateau inventé par Christopher Gasq pendant une nuit blanche en juin 20
 
 ### Ce portfolio
 
-Site statique écrit à la main en HTML, CSS et JavaScript, sans framework, hébergé sur GitHub Pages. Il comporte un fond liquide en WebGL inspiré de l'outil Fluidité de Photoshop, un parcours présenté comme un « git log », des illustrations vectorielles qui se décomposent en calques, un mode lisible sans animation pour l'accessibilité et un easter egg (code Konami).
+Site statique écrit à la main en HTML, CSS et JavaScript, sans framework, hébergé en France chez OVHcloud. Il comporte un fond liquide en WebGL inspiré de l'outil Fluidité de Photoshop, un parcours présenté comme un « git log », des illustrations vectorielles qui se décomposent en calques, un mode lisible sans animation pour l'accessibilité et un easter egg (code Konami).
 
 ## Œuvres
 

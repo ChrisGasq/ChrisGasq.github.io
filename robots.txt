@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chrisgasq.github.io/sitemap.xml
+Sitemap: https://christopher-dev.fr/sitemap.xml

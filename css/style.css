@@ -1148,6 +1148,9 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 .contact-meta span { background: var(--ink); color: var(--cream); padding: 6px 12px; border-radius: 999px; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--ink); color: var(--cream); padding: 16px var(--pad); font-size: .74rem; }
 .konami { opacity: .72; }
+.legal-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.legal-links a { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.legal-links a:hover { color: #fff; }
 
 /* ---------- Visionneuse ---------- */
 .lightbox {

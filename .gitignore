@@ -1,5 +1,5 @@
-# Publié sur GitHub Pages (chrisgasq.github.io) : uniquement ce que le site utilise.
-# Tout le reste (dossiers d'origine Art/, Vectoriel/, Photos/…, notes, scripts) reste en local.
+# PubliÃ© sur GitHub Pages (chrisgasq.github.io) : uniquement ce que le site utilise.
+# Tout le reste (dossiers d'origine Art/, Vectoriel/, Photos/â€¦, notes, scripts) reste en local.
 /*
 !/.gitignore
 !/.nojekyll
@@ -14,8 +14,11 @@
 !/site.webmanifest
 !/google5b1805de70e0f464.html
 !/favicon.ico
+!/.htaccess
+!/mentions-legales.html
+!/confidentialite.html
 
-# Fichiers non utilisés par le site et notes internes
+# Fichiers non utilisÃ©s par le site et notes internes
 /assets/img/art/elden-ring-2.jpg
 /assets/img/dailyquest/icone*.jpg
 /assets/img/master/embleme.webp

@@ -2,15 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://chrisgasq.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/og/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/master/key-art-sm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/vectoriel/nekokoi-rouge-sm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/vectoriel/cloud-sm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/vectoriel/sephiroth-sm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/art/elden-ring-sm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/dailyquest/acceuil-sm.jpg</image:loc></image:image>
-    <image:image><image:loc>https://chrisgasq.github.io/assets/img/photos/scandal-3-sm.jpg</image:loc></image:image>
+    <loc>https://christopher-dev.fr/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/og/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/master/key-art-sm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/vectoriel/nekokoi-rouge-sm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/vectoriel/cloud-sm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/vectoriel/sephiroth-sm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/art/elden-ring-sm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/dailyquest/acceuil-sm.jpg</image:loc></image:image>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/photos/scandal-3-sm.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://christopher-dev.fr/mentions-legales.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://christopher-dev.fr/confidentialite.html</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
