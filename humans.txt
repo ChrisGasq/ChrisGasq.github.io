@@ -1,0 +1,14 @@
+/* EQUIPE */
+Christopher Gasq
+Developpeur full stack en alternance, illustrateur vectoriel, peintre et photographe
+Angers, France
+Site : https://christopher-dev.fr/
+GitHub : https://github.com/ChrisGasq
+LinkedIn : https://www.linkedin.com/in/christopher-gasq/
+Contact : christopher.gasq.2017@gmail.com
+
+/* SITE */
+Langue : francais
+Standards : HTML5, CSS3, JavaScript natif, WebGL
+Sans framework, sans etape de build
+Hebergement : OVHcloud

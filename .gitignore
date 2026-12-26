@@ -1,5 +1,5 @@
-# PubliÃ© sur GitHub Pages (chrisgasq.github.io) : uniquement ce que le site utilise.
-# Tout le reste (dossiers d'origine Art/, Vectoriel/, Photos/â€¦, notes, scripts) reste en local.
+# Dépôt public, uniquement ce que le site utilise (le site est servi depuis OVH, pas depuis GitHub Pages).
+# Tout le reste (dossiers d'origine Art/, Vectoriel/, Photos/…, notes, scripts, _ovh/) reste en local.
 /*
 !/.gitignore
 !/.nojekyll
@@ -10,6 +10,7 @@
 !/robots.txt
 !/sitemap.xml
 !/llms.txt
+!/humans.txt
 !/404.html
 !/site.webmanifest
 !/google5b1805de70e0f464.html
@@ -18,7 +19,7 @@
 !/mentions-legales.html
 !/confidentialite.html
 
-# Fichiers non utilisÃ©s par le site et notes internes
+# Fichiers non utilisés par le site et notes internes
 /assets/img/art/elden-ring-2.jpg
 /assets/img/dailyquest/icone*.jpg
 /assets/img/master/embleme.webp

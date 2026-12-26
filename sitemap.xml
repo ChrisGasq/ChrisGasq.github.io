@@ -3,8 +3,8 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://christopher-dev.fr/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <image:image><image:loc>https://christopher-dev.fr/assets/img/og/og-nekokoi.jpg</image:loc></image:image>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://christopher-dev.fr/assets/img/og/apercu-nekokoi.jpg</image:loc></image:image>
     <image:image><image:loc>https://christopher-dev.fr/assets/img/master/key-art-sm.jpg</image:loc></image:image>
     <image:image><image:loc>https://christopher-dev.fr/assets/img/vectoriel/nekokoi-rouge-sm.jpg</image:loc></image:image>
     <image:image><image:loc>https://christopher-dev.fr/assets/img/vectoriel/cloud-sm.jpg</image:loc></image:image>
@@ -15,10 +15,10 @@
   </url>
   <url>
     <loc>https://christopher-dev.fr/mentions-legales.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://christopher-dev.fr/confidentialite.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
