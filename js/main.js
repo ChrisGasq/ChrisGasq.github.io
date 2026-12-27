@@ -827,16 +827,26 @@
   })();
 
   /* ------------------------------------------------------------------
-     PLEASE : une grande piste mise en avant, les autres en liste
+     PLEASE : les pistes s'enchaînent dans l'ordre, une seule proposée
      ------------------------------------------------------------------ */
   (function () {
     const main = $('[data-ost-main]');
     if (!main) return;
+    const liste = $('[data-ost-list]');
+    const label = $('[data-ost-label]');
+    const fin = $('[data-ost-end]');
+    const sommaire = $$('[data-ost-go]');
     const items = $$('.ost-list > li');
-    if (!items.length) return;
-    let courant = null;
+    if (!items.length || !liste) return;
+    let courant = -1;
 
-    const lire = (bouton) => {
+    const arreter = (bouton) => {
+      const f = bouton.querySelector('iframe');
+      if (f) f.remove();
+      bouton.classList.remove('playing');
+    };
+
+    const ecouter = (bouton) => {
       if (bouton.classList.contains('playing')) return;
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + bouton.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
@@ -849,32 +859,38 @@
       bouton.setAttribute('aria-label', 'PLEASE - ' + bouton.dataset.title + ' (en lecture)');
     };
 
-    const brancher = (bouton) => {
-      bouton.addEventListener('click', (e) => {
-        const croix = e.target.closest('.ost-close');
-        if (croix) {
-          const f = bouton.querySelector('iframe');
-          if (f) f.remove();
-          bouton.classList.remove('playing');
-          bouton.setAttribute('aria-label', 'Lire ' + bouton.dataset.title);
-          return;
-        }
-        lire(bouton);
-      });
-    };
-
-    const afficher = (li, anime) => {
-      if (!li || li === courant) return;
-      const bouton = li.querySelector('.ost-card');
+    const afficher = (i, anime, jouer) => {
+      if (i === courant || !items[i]) return;
       const poser = () => {
-        if (courant) courant.classList.remove('is-current');
-        courant = li;
-        li.classList.add('is-current');
+        courant = i;
         main.innerHTML = '';
-        const grand = bouton.cloneNode(true);
-        brancher(grand);
+        const grand = items[i].querySelector('.ost-card').cloneNode(true);
+        grand.addEventListener('click', (e) => {
+          if (e.target.closest('.ost-close')) { arreter(grand); return; }
+          ecouter(grand);
+        });
         main.appendChild(grand);
         main.classList.remove('swap');
+        if (jouer) ecouter(grand);
+
+        liste.innerHTML = '';
+        const suite = items[i + 1];
+        if (suite) {
+          liste.appendChild(suite);
+          liste.hidden = false;
+          fin.hidden = true;
+          label.textContent = 'À suivre';
+        } else {
+          liste.hidden = true;
+          fin.hidden = false;
+          label.textContent = 'Dernier titre';
+        }
+        sommaire.forEach((b) => {
+          const on = Number(b.dataset.ostGo) === i;
+          b.classList.toggle('is-on', on);
+          if (on) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        });
       };
       if (anime) {
         main.classList.add('swap');
@@ -884,12 +900,13 @@
       }
     };
 
-    items.forEach((li) => {
+    items.forEach((li, i) => {
       const b = li.querySelector('.ost-card');
-      if (b) b.addEventListener('click', () => afficher(li, true));
+      if (b) b.addEventListener('click', () => afficher(i, true, true));
     });
+    sommaire.forEach((b) => b.addEventListener('click', () => afficher(Number(b.dataset.ostGo), true, false)));
 
-    afficher(items[0], false);
+    afficher(0, false, false);
   })();
 
   /* ------------------------------------------------------------------

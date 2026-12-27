@@ -52,7 +52,7 @@
   <script>if(/\.github\.io$/.test(location.hostname))location.replace('https://christopher-dev.fr'+location.pathname+location.search+location.hash);</script>
   <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=202612271240" />
+  <link rel="stylesheet" href="css/style.css?v=202612271251" />
 
   <script type="application/ld+json">
   {
@@ -601,21 +601,32 @@
         <!-- PLEASE : bande originale du jeu OFFMAP -->
         <article class="project ost reveal" id="please" data-section="please" aria-labelledby="ost-title">
           <div class="ost-text">
-            <p class="mono kicker">Bande originale - 2026</p>
             <h3 id="ost-title">PLEASE</h3>
-            <p class="ost-pitch">Cinq morceaux pour descendre dans les Backrooms</p>
-            <p>Bande originale d'OFFMAP, jeu de Luc Van Tan : nappes ambient, piano et textures de bande usée, composés sous GarageBand. Les cinq vidéos ont été montées sous iMovie.</p>
+            <p class="mono kicker">Bande originale : le jeu OFFMAP</p>
+            <p class="ost-pitch">Cinq morceaux pour descendre dans les <span class="hl">Backrooms</span></p>
+            <p>Nappes ambient, piano et textures de bande usée, composés sous GarageBand, montés en vidéos sous iMovie. Ça s'écoute dans l'ordre&nbsp;: la pièce se referme un peu plus à chaque titre.</p>
+            <ol class="feat mono ost-order" data-ost-order>
+              <li><button type="button" data-ost-go="0"><b>1</b> Remember</button></li>
+              <li><button type="button" data-ost-go="1"><b>2</b> The time</button></li>
+              <li><button type="button" data-ost-go="2"><b>3</b> We were in love</button></li>
+              <li><button type="button" data-ost-go="3"><b>4</b> Please</button></li>
+              <li><button type="button" data-ost-go="4"><b>5</b> Remember me</button></li>
+            </ol>
             <p class="ost-credit mono">OFFMAP est un jeu de <a href="https://lvt-dev.fr/" target="_blank" rel="noopener">Luc Van Tan (lvt-dev.fr)</a>. Compositeur&nbsp;: Cytusio (Christopher Gasq).</p>
           </div>
           <div class="ost-stage">
             <div class="ost-main" data-ost-main aria-live="polite"></div>
-            <ol class="ost-list">
-              <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="VvmQIxUrawY" data-title="Remember" aria-label="Lire Remember"><img src="assets/img/ost/1.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-n mono">01</span><span class="ost-play" aria-hidden="true"></span><span class="ost-t">Remember</span></button></li>
-              <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="i_Mj8xk3vJE" data-title="The time" aria-label="Lire The time"><img src="assets/img/ost/2.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-n mono">02</span><span class="ost-play" aria-hidden="true"></span><span class="ost-t">The time</span></button></li>
-              <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="XCmJL3nZw0o" data-title="We were in love" aria-label="Lire We were in love"><img src="assets/img/ost/3.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-n mono">03</span><span class="ost-play" aria-hidden="true"></span><span class="ost-t">We were in love</span></button></li>
-              <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="gg13komqav0" data-title="Please" aria-label="Lire Please"><img src="assets/img/ost/4.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-n mono">04</span><span class="ost-play" aria-hidden="true"></span><span class="ost-t">Please</span></button></li>
-              <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="s-XJdPISQUk" data-title="Remember me" aria-label="Lire Remember me"><img src="assets/img/ost/5.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-n mono">05</span><span class="ost-play" aria-hidden="true"></span><span class="ost-t">Remember me</span></button></li>
-            </ol>
+            <div class="ost-side">
+              <p class="mono kicker" data-ost-label>À suivre</p>
+              <ol class="ost-list" data-ost-list>
+                <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="VvmQIxUrawY" data-title="Remember" aria-label="Lire Remember"><img src="assets/img/ost/1.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-play" aria-hidden="true"></span><span class="ost-t">Remember</span></button></li>
+                <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="i_Mj8xk3vJE" data-title="The time" aria-label="Lire The time"><img src="assets/img/ost/2.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-play" aria-hidden="true"></span><span class="ost-t">The time</span></button></li>
+                <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="XCmJL3nZw0o" data-title="We were in love" aria-label="Lire We were in love"><img src="assets/img/ost/3.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-play" aria-hidden="true"></span><span class="ost-t">We were in love</span></button></li>
+                <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="gg13komqav0" data-title="Please" aria-label="Lire Please"><img src="assets/img/ost/4.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-play" aria-hidden="true"></span><span class="ost-t">Please</span></button></li>
+                <li><button class="ost-card" type="button" data-cursor="écouter" data-yt="s-XJdPISQUk" data-title="Remember me" aria-label="Lire Remember me"><img src="assets/img/ost/5.jpg" alt="" loading="lazy" width="1280" height="720" /><span class="ost-play" aria-hidden="true"></span><span class="ost-t">Remember me</span></button></li>
+              </ol>
+              <p class="ost-end mono" data-ost-end hidden>Fin de la bande originale</p>
+            </div>
           </div>
         </article>
       </div>
@@ -753,9 +764,9 @@
     </filter>
   </svg>
 
-  <script src="js/data.js?v=202612271240"></script>
-  <script src="js/liquid.js?v=202612271240"></script>
-  <script src="js/main.js?v=202612271240"></script>
-  <script src="js/master.js?v=202612271240"></script>
+  <script src="js/data.js?v=202612271251"></script>
+  <script src="js/liquid.js?v=202612271251"></script>
+  <script src="js/main.js?v=202612271251"></script>
+  <script src="js/master.js?v=202612271251"></script>
 </body>
 </html>
