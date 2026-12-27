@@ -844,10 +844,13 @@
       const f = bouton.querySelector('iframe');
       if (f) f.remove();
       bouton.classList.remove('playing');
+      bouton.setAttribute('aria-label', 'Lire ' + bouton.dataset.title);
+      document.documentElement.classList.remove('cursor-off');
     };
 
     const ecouter = (bouton) => {
       if (bouton.classList.contains('playing')) return;
+      document.documentElement.classList.add('cursor-off');
       const f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + bouton.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
       f.title = 'PLEASE - ' + bouton.dataset.title;
@@ -864,6 +867,7 @@
       const poser = () => {
         courant = i;
         main.innerHTML = '';
+        document.documentElement.classList.remove('cursor-off');
         const grand = items[i].querySelector('.ost-card').cloneNode(true);
         grand.addEventListener('click', (e) => {
           if (e.target.closest('.ost-close')) { arreter(grand); return; }

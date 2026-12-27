@@ -147,6 +147,7 @@ html:not(.js) #loader { display: none; }
   .cursor-label { font-family: var(--f-mono); font-size: .72rem; font-weight: 700; color: #000; text-transform: uppercase; letter-spacing: .06em; opacity: 0; transition: opacity .2s; }
   .cursor.is-label .cursor-label { opacity: 1; }
   .cursor.hidden { opacity: 0; }
+  .cursor-off .cursor { opacity: 0; }
 }
 
 /* ---------- Navigation ---------- */
