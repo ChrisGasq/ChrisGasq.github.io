@@ -148,6 +148,8 @@ html:not(.js) #loader { display: none; }
   .cursor.is-label .cursor-label { opacity: 1; }
   .cursor.hidden { opacity: 0; }
   .cursor-off .cursor { opacity: 0; }
+  .cursor-off .playing, .cursor-off .playing iframe { cursor: auto; }
+  .cursor-off .ost-close { cursor: pointer; }
 }
 
 /* ---------- Navigation ---------- */
