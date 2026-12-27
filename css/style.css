@@ -715,6 +715,54 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 .pl-bar { position: absolute; left: 22px; right: 22px; bottom: 3px; height: 2px; border-radius: 2px; background: rgba(217, 180, 90, .14); }
 .pl-bar span { display: block; height: 100%; border-radius: 2px; background: var(--mgold, #d9b45a); transform-origin: 0 50%; transform: scaleX(0); }
 
+/* ---------- PLEASE (bande originale du jeu OFFMAP) ---------- */
+.ost {
+  --lim: #e9dd96;
+  margin-top: clamp(28px, 4vw, 44px);
+  background:
+    radial-gradient(90% 120% at 12% 0%, rgba(233, 221, 150, .11), transparent 62%),
+    linear-gradient(180deg, #0a0a09, #050505);
+  color: #ece9df;
+  border-radius: 22px;
+  padding: clamp(20px, 3.4vw, 44px);
+  overflow: hidden;
+}
+.ost::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(233, 221, 150, .16); border-radius: 15px; pointer-events: none; }
+.ost .kicker { color: var(--lim); }
+.ost h3 { font-size: clamp(2.4rem, 5vw, 4.4rem); color: #fff; }
+.ost-pitch { font-family: var(--f-serif); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.1; color: #f6f3e8; margin: .4em 0 .45em; }
+.ost-text p { color: #bfbaad; max-width: 60ch; }
+.ost-credit { font-size: .78rem; color: #a9a496 !important; }
+.ost-credit a { color: var(--lim); }
+.ost-list {
+  list-style: none; margin: clamp(20px, 3vw, 32px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(10px, 1.5vw, 15px);
+}
+.ost-card {
+  position: relative; display: block; width: 100%; padding: 0;
+  aspect-ratio: 16 / 9; border: 1px solid rgba(233, 221, 150, .26); border-radius: 12px;
+  background: #000; overflow: hidden; cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .6);
+  transition: border-color .3s, transform .4s var(--ease);
+}
+.ost-card:hover, .ost-card:focus-visible { border-color: var(--lim); transform: translateY(-3px); }
+.ost-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); opacity: .78; transition: opacity .4s, filter .5s, transform .9s var(--ease); }
+.ost-card:hover img, .ost-card:focus-visible img { opacity: 1; filter: none; transform: scale(1.05); }
+.ost-n { position: absolute; top: 7px; left: 8px; z-index: 2; font-size: .66rem; letter-spacing: .12em; color: var(--lim); background: rgba(0, 0, 0, .62); padding: 1px 6px; border-radius: 4px; }
+.ost-t { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; text-align: left; padding: 20px 10px 8px; font-size: .9rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .9)); }
+.ost-play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; }
+.ost-play::before { content: ''; width: 0; height: 0; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .85)); transition: transform .25s; }
+.ost-card:hover .ost-play::before { transform: scale(1.14); }
+.ost-card iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
+.ost-card.playing img, .ost-card.playing .ost-play, .ost-card.playing .ost-t, .ost-card.playing .ost-n { opacity: 0; pointer-events: none; }
+.ost-close {
+  position: absolute; top: 6px; right: 6px; z-index: 4; width: 26px; height: 26px;
+  display: none; place-items: center; border: 1px solid rgba(233, 221, 150, .5); border-radius: 50%;
+  background: rgba(0, 0, 0, .72); color: var(--lim); font-size: .72rem; line-height: 1; cursor: pointer;
+}
+.ost-card.playing .ost-close { display: grid; }
+.ost-close:hover { background: var(--lim); color: #000; }
+
 /* ---------- Dossier Master (plein écran) ---------- */
 .dossier {
   position: fixed; inset: 0; z-index: 400;

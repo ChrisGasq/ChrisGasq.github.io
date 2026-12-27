@@ -827,6 +827,36 @@
   })();
 
   /* ------------------------------------------------------------------
+     PLEASE : les vidéos se lisent sur place (un lecteur, une seule à la fois)
+     ------------------------------------------------------------------ */
+  (function () {
+    const cartes = $$('.ost-card');
+    if (!cartes.length) return;
+    const arreter = (carte) => {
+      const f = carte.querySelector('iframe');
+      if (f) f.remove();
+      carte.classList.remove('playing');
+      carte.setAttribute('aria-label', 'Lire ' + carte.dataset.title);
+    };
+    cartes.forEach((carte) => {
+      carte.addEventListener('click', (e) => {
+        if (e.target.closest('.ost-close')) { arreter(carte); return; }
+        if (carte.classList.contains('playing')) return;
+        cartes.forEach((c) => { if (c !== carte) arreter(c); });
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + carte.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+        f.title = 'PLEASE - ' + carte.dataset.title;
+        f.loading = 'lazy';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.setAttribute('allowfullscreen', '');
+        carte.appendChild(f);
+        carte.classList.add('playing');
+        carte.setAttribute('aria-label', 'PLEASE - ' + carte.dataset.title + ' (en lecture)');
+      });
+    });
+  })();
+
+  /* ------------------------------------------------------------------
      Divers : toast, Konami, console
      ------------------------------------------------------------------ */
   let toastEl;

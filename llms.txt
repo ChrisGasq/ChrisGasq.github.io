@@ -62,6 +62,14 @@ Jeu de plateau inventé par Christopher Gasq pendant une nuit blanche en juin 20
 - 2 modes : « Tous contre un » (les héros contre Ulgor) et « Arène » (les héros s'affrontent)
 - Bande-son originale de 3 morceaux : thème du menu, héros contre le boss, héros contre héros
 
+### PLEASE (bande originale de jeu vidéo)
+
+Bande originale du jeu OFFMAP, jeu indépendant de Luc Van Tan (https://lvt-dev.fr/) situé dans l'univers des Backrooms. Christopher Gasq l'a composée sous le nom Cytusio, sous GarageBand ; il a aussi tourné et monté les cinq vidéos sous iMovie.
+
+- Album : PLEASE, cinq morceaux ambient dans l'ordre Remember, The time, We were in love, Please, Remember me
+- Compositeur : Cytusio (Christopher Gasq)
+- Chaque morceau a sa vidéo, lisible sur le site sans quitter la page
+
 ### Ce portfolio
 
 Site statique écrit à la main en HTML, CSS et JavaScript, sans framework, hébergé en France chez OVHcloud. Il comporte un fond liquide en WebGL inspiré de l'outil Fluidité de Photoshop, un parcours présenté comme un « git log », des illustrations vectorielles qui se décomposent en calques, un mode lisible sans animation pour l'accessibilité et un easter egg (code Konami).
