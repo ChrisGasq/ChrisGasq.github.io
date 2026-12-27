@@ -15,6 +15,7 @@ window.PORTFOLIO = {
     parcours:  { pal: ['#d8d0cc', '#f6efe9', '#0b0203', '#f20202'], vein: 1.6 },
     projets:   { pal: ['#2a3f9e', '#dfe8ff', '#050816', '#35c6e0'] },
     master:    { pal: ['#c1121f', '#efe1bf', '#070204', '#2f5bff'], vein: 2.2 },
+    please:    { pal: ['#14130f', '#e9dd96', '#040404', '#8a7f45'], vein: 1.2 },
     vectoriel: { pal: ['#f20202', '#fee7e7', '#0b0203', '#8f0a0c'] },
     atelier:   { pal: ['#c8501e', '#f3e3c3', '#1a0f0a', '#2f6f7a'] },
     photo:     { pal: ['#6d2bd9', '#f1dcff', '#07030c', '#ff2e88'] },

@@ -261,7 +261,7 @@
     if (!pick) return;
     sectionKey = pick.dataset.section;
     applyPalette();
-    const navKey = { presse: 'photo', master: 'projets' }[sectionKey] || sectionKey;
+    const navKey = { presse: 'photo', master: 'projets', please: 'projets' }[sectionKey] || sectionKey;
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + navKey));
   }, { rootMargin: '-49% 0px -49% 0px' });
   secEls.forEach(el => secObserver.observe(el));

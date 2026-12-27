@@ -726,6 +726,8 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
   border-radius: 22px;
   padding: clamp(22px, 3.6vw, 46px);
   overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(22px, 3vw, 44px); align-items: center;
 }
 .ost .kicker { color: var(--lim); }
 .ost h3 { font-size: clamp(2.4rem, 5vw, 4.4rem); color: #fff; }
@@ -735,9 +737,8 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 .ost-credit a { color: var(--lim); }
 
 .ost-stage {
-  margin-top: clamp(22px, 3.2vw, 34px);
   display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .95fr);
-  gap: clamp(10px, 1.4vw, 16px); align-items: start;
+  gap: clamp(8px, 1.1vw, 13px); align-items: start;
 }
 .ost-main { aspect-ratio: 16 / 9; transition: opacity .28s var(--ease), transform .34s var(--ease); }
 .ost-main.swap { opacity: 0; transform: scale(.985); }
@@ -771,6 +772,9 @@ h2 + .kicker, h3 + .kicker { margin: -.1em 0 1em; }
 .ost-card.playing .ost-close { display: grid; }
 .ost-close:hover { background: var(--lim); color: #000; }
 
+@media (max-width: 900px) {
+  .ost { grid-template-columns: 1fr; align-items: start; gap: clamp(18px, 4vw, 26px); }
+}
 @media (max-width: 760px) {
   .ost-stage { grid-template-columns: 1fr; }
   .ost-list { grid-template-columns: repeat(4, 1fr); }
