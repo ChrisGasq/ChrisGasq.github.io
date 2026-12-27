@@ -827,33 +827,69 @@
   })();
 
   /* ------------------------------------------------------------------
-     PLEASE : les vidéos se lisent sur place (un lecteur, une seule à la fois)
+     PLEASE : une grande piste mise en avant, les autres en liste
      ------------------------------------------------------------------ */
   (function () {
-    const cartes = $$('.ost-card');
-    if (!cartes.length) return;
-    const arreter = (carte) => {
-      const f = carte.querySelector('iframe');
-      if (f) f.remove();
-      carte.classList.remove('playing');
-      carte.setAttribute('aria-label', 'Lire ' + carte.dataset.title);
+    const main = $('[data-ost-main]');
+    if (!main) return;
+    const items = $$('.ost-list > li');
+    if (!items.length) return;
+    let courant = null;
+
+    const lire = (bouton) => {
+      if (bouton.classList.contains('playing')) return;
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + bouton.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      f.title = 'PLEASE - ' + bouton.dataset.title;
+      f.loading = 'lazy';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.setAttribute('allowfullscreen', '');
+      bouton.appendChild(f);
+      bouton.classList.add('playing');
+      bouton.setAttribute('aria-label', 'PLEASE - ' + bouton.dataset.title + ' (en lecture)');
     };
-    cartes.forEach((carte) => {
-      carte.addEventListener('click', (e) => {
-        if (e.target.closest('.ost-close')) { arreter(carte); return; }
-        if (carte.classList.contains('playing')) return;
-        cartes.forEach((c) => { if (c !== carte) arreter(c); });
-        const f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + carte.dataset.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-        f.title = 'PLEASE - ' + carte.dataset.title;
-        f.loading = 'lazy';
-        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        f.setAttribute('allowfullscreen', '');
-        carte.appendChild(f);
-        carte.classList.add('playing');
-        carte.setAttribute('aria-label', 'PLEASE - ' + carte.dataset.title + ' (en lecture)');
+
+    const brancher = (bouton) => {
+      bouton.addEventListener('click', (e) => {
+        const croix = e.target.closest('.ost-close');
+        if (croix) {
+          const f = bouton.querySelector('iframe');
+          if (f) f.remove();
+          bouton.classList.remove('playing');
+          bouton.setAttribute('aria-label', 'Lire ' + bouton.dataset.title);
+          return;
+        }
+        lire(bouton);
       });
+    };
+
+    const afficher = (li, anime) => {
+      if (!li || li === courant) return;
+      const bouton = li.querySelector('.ost-card');
+      const poser = () => {
+        if (courant) courant.classList.remove('is-current');
+        courant = li;
+        li.classList.add('is-current');
+        main.innerHTML = '';
+        const grand = bouton.cloneNode(true);
+        brancher(grand);
+        main.appendChild(grand);
+        main.classList.remove('swap');
+      };
+      if (anime) {
+        main.classList.add('swap');
+        setTimeout(poser, 170);
+      } else {
+        poser();
+      }
+    };
+
+    items.forEach((li) => {
+      const b = li.querySelector('.ost-card');
+      if (b) b.addEventListener('click', () => afficher(li, true));
     });
+
+    afficher(items[0], false);
   })();
 
   /* ------------------------------------------------------------------
